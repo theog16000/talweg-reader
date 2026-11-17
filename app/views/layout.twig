@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Talweg Reader{% endblock %}</title>
+    <link rel="stylesheet" href="{{ base_url }}assets/css/reader.css">
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+    <header>
+        <div class="brand">Talweg Reader</div>
+
+        {% if username is defined %}
+            <nav>
+                <a href="{{ base_url }}library">Bibliothèque</a>
+                <a href="{{ base_url }}bookshop">Librairie</a>
+                <a href="{{ base_url }}logout">Déconnexion</a>
+            </nav>
+        {% endif %}
+    </header>
+
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Connexion — Talweg Reader{% endblock %}
+
+{% block body %}
+
+    <div class="card">
+
+        <h1>Connexion</h1>
+
+        {% if error is defined and error %}
+            <div class="form-errors">
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+
+        <form method="post" action="{{ base_url }}login">
+
+            <div>
+                <label for="login">Pseudo ou adresse e-mail</label>
+                <input
+                    type="text"
+                    id="login"
+                    name="login"
+                    value="{{ login|default('') }}"
+                    required
+                >
+            </div>
+
+            <br>
+
+            <div>
+                <label for="password">Mot de passe</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                >
+            </div>
+
+            <br>
+
+            <button type="submit">Se connecter</button>
+
+        </form>
+
+        <p>
+            Pas encore de compte ?
+            <a href="{{ base_url }}register">Créer un compte</a>
+        </p>
+
+    </div>
+
+{% endblock %}

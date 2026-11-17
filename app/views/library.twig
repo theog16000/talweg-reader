@@ -1,0 +1,31 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Bibliothèque — Talweg Reader{% endblock %}
+
+{% block body %}
+
+    <h1>Bibliothèque</h1>
+
+    <p>Bienvenue {{ username }}.</p>
+
+    {% if books is empty %}
+
+        <p>Votre bibliothèque est vide.</p>
+
+    {% else %}
+
+        <ul>
+            {% for book in books %}
+                <li>
+                    <strong>{{ book.title }}</strong>
+
+                    <a href="{{ base_url }}read/{{ book.id }}">
+                        Lire
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+
+    {% endif %}
+
+{% endblock %}

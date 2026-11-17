@@ -1,0 +1,40 @@
+{% extends 'layout.twig' %}
+
+{% block body %}
+
+<h1>{{ book.title }}</h1>
+
+<article class="reader-node">
+
+    {% if node.title is defined and node.title %}
+        <h2>{{ node.title }}</h2>
+    {% endif %}
+
+    <div class="reader-text">
+        {{ node.text|nl2br }}
+    </div>
+
+    {% if node.choices is defined and node.choices %}
+        <div class="reader-choices">
+            {% for choice in node.choices %}
+                <form
+                    method="post"
+                    action="{{ base_url }}read/branching/{{ book.id }}/choice"
+                >
+                    <input
+                        type="hidden"
+                        name="target"
+                        value="{{ choice.target }}"
+                    >
+
+                    <button type="submit">
+                        {{ choice.text }}
+                    </button>
+                </form>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+</article>
+
+{% endblock %}

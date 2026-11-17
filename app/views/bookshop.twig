@@ -1,0 +1,34 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Librairie — Talweg Reader{% endblock %}
+
+{% block body %}
+
+    <h1>Librairie</h1>
+
+    {% if books is empty %}
+
+        <p>Aucun livre disponible.</p>
+
+    {% else %}
+
+        <ul>
+            {% for book in books %}
+                <li>
+                    <strong>{{ book.title }}</strong>
+
+                    <form
+                        method="post"
+                        action="{{ base_url }}bookshop/{{ book.id }}/add"
+                    >
+                        <button type="submit">
+                            Ajouter à ma bibliothèque
+                        </button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+
+    {% endif %}
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'layout.twig' %}
+
+{% block body %}
+
+<article class="reader">
+
+    <h1>{{ book.title }}</h1>
+
+    <h2>Prologue</h2>
+
+    <div class="reader-text">
+        {{ prologue|nl2br }}
+    </div>
+
+    <form
+        method="post"
+        action="{{ base_url }}read/branching/{{ book.id }}/start"
+    >
+        <button type="submit">
+            Commencer
+        </button>
+    </form>
+
+</article>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+# Dependencies
+/vendor/
+
+# Environment
+.env
+
+# App/runtime data
+/app/cache/
+/app/log/
+/storage/books/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/

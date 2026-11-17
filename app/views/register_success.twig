@@ -1,0 +1,25 @@
+<main>
+    <h1>Compte créé</h1>
+
+    <p>
+        Votre compte a bien été créé.
+    </p>
+
+    <p>
+        Un message de confirmation va être envoyé à l'adresse
+        <strong>{{ email }}</strong>.
+    </p>
+
+    <p>
+        Vous devrez confirmer votre adresse e-mail avant de pouvoir vous connecter.
+    </p>
+
+    {% if app_env == 'development' %}
+        <p>
+            <strong>Mode développement :</strong><br>
+            <a href="{{ base_url }}verify-email?token={{ verificationToken }}">
+                Valider l'adresse e-mail
+            </a>
+        </p>
+    {% endif %}
+</main>
