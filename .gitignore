@@ -7,7 +7,7 @@
 # App/runtime data
 /app/cache/
 /app/log/
-/storage/books/
+/storage/
 
 # OS/editor files
 .DS_Store
