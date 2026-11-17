@@ -4,28 +4,28 @@
 
 {% block body %}
 
-    <h1>Bibliothèque</h1>
+    <h1>Que penses-tu lire aujourd'hui ?</h1>
 
-    <p>Bienvenue {{ username }}.</p>
+    {% include 'components/search.twig' %}
+
+    <div class="plaisir-section">
+        <h2 class="plaisir">Cela pourrait te plaire</h2>
+        <a href="{{ base_url }}bookshop" class="cta">Voir plus</a>
+    </div>
 
     {% if books is empty %}
-
         <p>Votre bibliothèque est vide.</p>
 
     {% else %}
 
-        <ul>
-            {% for book in books %}
-                <li>
-                    <strong>{{ book.title }}</strong>
 
-                    <a href="{{ base_url }}read/{{ book.id }}">
-                        Lire
-                    </a>
-                </li>
-            {% endfor %}
-        </ul>
+
+    <ul class="collection">
+    {% for book in books %}
+        <li>{% include 'components/livre.twig' %}</li>
+    {% endfor %}
+</ul>
 
     {% endif %}
-
+    /
 {% endblock %}

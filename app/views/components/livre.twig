@@ -1,0 +1,10 @@
+<div class="livre">
+    <div class="livre-image">
+        <img src="/{{ book.meta.cover }}" alt="{{ book.meta.title }}">
+    </div>
+    <div class="livre-details">
+        <h3>{{ book.meta.title }}</h3>
+        <p>{{ book.meta.authors|join(', ') }}</p>
+        <a href="{{ base_url }}read/{{ book.meta.slug }}">Lire</a>
+    </div>
+</div>

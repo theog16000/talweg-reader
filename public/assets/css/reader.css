@@ -1,33 +1,112 @@
+/* ==========================================================
+   VARIABLES : palette de couleurs globale
+   ========================================================== */
 :root {
-    --bg: #0f1419;
-    --panel: #1a2332;
-    --text: #e7ecf3;
-    --muted: #8b9bb4;
-    --accent: #3d8bfd;
-    --border: #2a3548;
+    --bg: #45443C;       /* Fond de la page */
+    --panel: #1a2332;    /* Fond des cartes / panneaux */
+    --text: #e7ecf3;     /* Couleur du texte principal */
+    --muted: #8b9bb4;    /* Texte secondaire, atténué */
+    --accent: #3d8bfd;   /* Couleur d'accent (liens) */
+    --border: #2a3548;   /* Couleur des bordures */
+    --md-ref-typeface-brand: "Inter", system-ui, sans-serif;
+    --md-ref-typeface-plain: "Inter", system-ui, sans-serif;
 }
-* { box-sizing: border-box; }
+
+/* Corps de la page  */
 body {
     margin: 0;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
     min-height: 100vh;
 }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+
+
 header {
-    border-bottom: 1px solid var(--border);
+
     padding: 1rem 1.5rem;
     display: flex;
-    gap: 1.5rem;
     align-items: center;
-    background: var(--panel);
 }
+
+
 header .brand { font-weight: 700; letter-spacing: 0.02em; }
-header nav { display: flex; gap: 1rem; font-size: 0.95rem; }
+
+
+.header-left {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 0.4rem;               
+}
+
+
+.header-left p,
+.header-left span {
+    margin: 0;
+}
+
+
+.header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.header-right nav {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.95rem;
+}
+
+.username {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+}
+
+
+/* ==========================================================
+   AVATAR / PROFIL
+   ========================================================== */
+
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+
+.avatar svg { width: 70%; height: 70%; }
+
+
+/* ==========================================================
+   CONTENU PRINCIPAL
+   ========================================================== */
+
+
 main { max-width: 720px; margin: 2rem auto; padding: 0 1.5rem; }
+
+
 .card {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -35,14 +114,127 @@ main { max-width: 720px; margin: 2rem auto; padding: 0 1.5rem; }
     padding: 1.5rem;
     margin-bottom: 1rem;
 }
-h1 { margin-top: 0; font-size: 1.75rem; }
+
+
 .muted { color: var(--muted); font-size: 0.9rem; }
+
+
+/* ==========================================================
+   LISTE DE POSTS
+   ========================================================== */
+
+
 ul.posts { list-style: none; padding: 0; margin: 0; }
+
 ul.posts li { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+
+
 ul.posts li:last-child { border-bottom: none; }
+
+
+/* ==========================================================
+   CODE
+   ========================================================== */
+
+
 code {
     background: #0b1018;
     padding: 0.15rem 0.4rem;
     border-radius: 4px;
     font-size: 0.9em;
+}
+
+/* ==========================================================
+   Acceuil / Page d'accueil
+   ========================================================== */
+
+   main > h1 {
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-align: center;
+    font-family: "Inter ", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+   }
+
+
+.recherche {
+    display: flex;
+    align-items : center;
+    margin: 0 auto;
+    gap: 8px;
+    flex-direction: row;
+    background-color: #D9D9D9;
+    border-radius: 15px;
+    height: 40px;
+}
+
+.recherche > span {
+    color:black;
+    font-family: "Inter ", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    font-weight:400;
+    font-size: 0.95rem;
+}
+
+.recherche > svg{
+    margin-left: 10px;
+}
+
+.plaisir-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.plaisir{
+    font-weight: 700;
+    font-size: 1.25rem;
+    font-family: "Inter ", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.cta {
+    text-decoration: none;
+    color: white;
+    opacity: 0.9;
+    font-weight: 500;
+    font-family: "Inter ", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.collection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.livre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+    width: 120px;         
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.livre-image img {
+    width: 100px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.livre-details h3 {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.livre-details p {
+    margin: 0;
+    font-size: 0.8rem;
+    opacity: 0.8;
 }

@@ -1,0 +1,9 @@
+<span class="avatar" role="img" aria-label="Profil de {{ username|default('utilisateur') }}">
+    {% if image is defined and image %}
+        <img src="{{ image }}" alt="" loading="lazy">
+    {% else %}
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/>
+        </svg>
+    {% endif %}
+</span>

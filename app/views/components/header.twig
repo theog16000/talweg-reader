@@ -1,0 +1,12 @@
+<header>
+    {% if username is defined %}
+        <div class="header-left">
+            <p>Bon retour, </p><span class="username">{{ username|default('utilisateur') }}</span>
+        </div>
+        <div class="header-right">      
+            <md-switch aria-label="Theme switch"></md-switch>
+            {% include 'components/avatar.twig' %}
+            
+        </div>
+    {% endif %}
+</header>
