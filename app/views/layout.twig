@@ -34,6 +34,8 @@
         {% block body %}{% endblock %}
     </main>
 
+    {% include 'components/navbar.twig' %}
+
     <script
         type="module"
         nonce="{{ csp_nonce }}"

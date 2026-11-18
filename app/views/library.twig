@@ -15,10 +15,7 @@
 
     {% if books is empty %}
         <p>Votre bibliothèque est vide.</p>
-
     {% else %}
-
-
 
     <ul class="collection">
     {% for book in books %}
@@ -26,6 +23,18 @@
     {% endfor %}
 </ul>
 
+ <div class="last-section">
+        <h2 class="last">Vos dernières lectures</h2>
+        <a href="{{ base_url }}bookshop" class="cta">Voir plus</a>
+    </div>
+
+
+<ul class="collection">
+    {% for book in books %}
+        <li>{% include 'components/livre.twig' %}</li>
+    {% endfor %}
+</ul>
+
     {% endif %}
-    /
+    
 {% endblock %}

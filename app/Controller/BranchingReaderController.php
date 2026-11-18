@@ -137,7 +137,7 @@ class BranchingReaderController
             );
         }
 
-        $this->app->redirect('read/' . $bookId, 303);
+        $this->app->redirect('/read/' . $bookId, 303);
     }
 
     public function choose(string $id): void
@@ -241,6 +241,6 @@ class BranchingReaderController
     }
 
     // Recharge la page de lecture.
-    $this->app->redirect('read/' . $bookId);
+    $this->app->redirect('/read/' . $bookId);
 }
 }

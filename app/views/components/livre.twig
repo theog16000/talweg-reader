@@ -1,10 +1,21 @@
+{# en attendant de pouvoir ajouter le controlleur qui relie le json a la vue sur plusieurs données; #}
+
+{% set authors = {
+    'inquisition_damon_l_wakes':      'Damon L. Wakes',
+    'profession_mercenaire_765ce3d9': 'Fredigil'
+} %}
+
+
+
 <div class="livre">
     <div class="livre-image">
-        <img src="/{{ book.meta.cover }}" alt="{{ book.meta.title }}">
+        <a href="{{ base_url }}resume/{{ book.book_uid }}">
+            <img src="{{ base_url }}{{ book.cover ?? 'assets/img/image2.jpg' }}" alt="{{ book.title }}">
+        </a>
     </div>
     <div class="livre-details">
-        <h3>{{ book.meta.title }}</h3>
-        <p>{{ book.meta.authors|join(', ') }}</p>
-        <a href="{{ base_url }}read/{{ book.meta.slug }}">Lire</a>
+        <h3>{{ book.title }}</h3>
+        <h4>{{ book.authors ?? authors[book.slug] ?? '' }}</h4>
+        <a href="{{ base_url }}read/{{ book.id }}">Lire</a>
     </div>
 </div>

@@ -1,0 +1,16 @@
+ {% include 'components/header.twig' %}
+  {% include 'components/livre.twig' %}
+
+<div>
+    <span>A propos de l'auteur</span>
+    <p>{{ book.authorNote ?: "Aucune information sur l'auteur." }}</p>
+    <span>Résumé</span>
+    <p>{{ book.description ?: "Aucun resumé disponible" }}</p>
+
+     <div>
+        <a href="{{ base_url }}read/{{ book.id }}"><button>Lire</button></a>
+        <button>Enregistrer</button>
+    </div>
+</div>
+
+
