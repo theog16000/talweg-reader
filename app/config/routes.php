@@ -18,6 +18,7 @@ use App\Controller\LibraryController;
 use App\Controller\BookshopController;
 use App\Controller\ReaderController;
 use App\Controller\BranchingReaderController;
+use App\Controller\BookController;
 
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
@@ -28,7 +29,7 @@ $router->group('', function (Router $router) use ($config) {
     $router->post('/login', [AuthController::class, 'loginPost']);
 
     $router->group('', function (Router $router) {
-
+        $router->get('/resume/@uid', [BookController::class, 'resume']);
         $router->get('/library', [LibraryController::class, 'index']);
         $router->get('/bookshop', [BookshopController::class, 'index']);
         $router->post('/bookshop/@id/add', [BookshopController::class, 'add']);

@@ -1,11 +1,13 @@
 {% extends 'layout.twig' %}
 
-{% block body %}
+{% block navbar %}{% endblock %}
 
+{% block body %}
+{% include 'components/retour.twig' %}
 <h1>{{ book.title }}</h1>
 
 <article class="reader-node">
-
+    
     {% if node.title is defined and node.title %}
         <h2>{{ node.title }}</h2>
     {% endif %}
@@ -27,7 +29,7 @@
                         value="{{ choice.target }}"
                     >
 
-                    <button type="submit">
+                    <button type="submit" class="submit">
                         {{ choice.text }}
                     </button>
                 </form>
@@ -36,5 +38,7 @@
     {% endif %}
 
 </article>
+
+{% include 'components/taille-texte.twig' %}
 
 {% endblock %}

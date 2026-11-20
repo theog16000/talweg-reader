@@ -1,9 +1,5 @@
 {# en attendant de pouvoir ajouter le controlleur qui relie le json a la vue sur plusieurs données; #}
 
-{% set authors = {
-    'inquisition_damon_l_wakes':      'Damon L. Wakes',
-    'profession_mercenaire_765ce3d9': 'Fredigil'
-} %}
 
 
 
@@ -16,6 +12,5 @@
     <div class="livre-details">
         <h3>{{ book.title }}</h3>
         <h4>{{ book.authors ?? authors[book.slug] ?? '' }}</h4>
-        <a href="{{ base_url }}read/{{ book.id }}">Lire</a>
     </div>
 </div>

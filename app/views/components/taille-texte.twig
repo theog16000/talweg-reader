@@ -1,0 +1,37 @@
+<div class="font-control">
+    <span class="font-control-small" aria-hidden="true">A</span>
+    <input
+        type="range"
+        id="font-size-slider"
+        min="0.9"
+        max="2"
+        step="0.1"
+        value="1.1"
+        aria-label="Taille du texte"
+    >
+    <span class="font-control-large" aria-hidden="true">A</span>
+</div>
+
+<script nonce="{{ csp_nonce }}">
+(function () {
+    var slider = document.getElementById('font-size-slider');
+    var KEY = 'reader-font-size';
+
+    function apply(size) {
+        document.documentElement.style.setProperty('--reader-font-size', size + 'rem');
+        document.querySelectorAll('.reader-text').forEach(function (el) {
+            el.style.fontSize = size + 'rem';
+        });
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved) { slider.value = saved; }
+    apply(slider.value);
+
+    slider.addEventListener('input', function () {
+        apply(slider.value);
+        try { localStorage.setItem(KEY, slider.value); } catch (e) {}
+    });
+})();
+</script>
