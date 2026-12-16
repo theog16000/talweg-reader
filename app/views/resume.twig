@@ -42,10 +42,12 @@
             <p>{{ book.description ?: "Aucun résumé disponible." }}</p>
 
             <div class="resume-actions">
-                <a class="read-button" href="{{ base_url }}read/{{ book.id }}">LIRE</a>
-                <button type="button" class="save-button {{ book.saved ? 'is-saved' : '' }}">
-                    {{ book.saved ? 'Enregistré' : 'Enregistrer' }}
-                </button>
+                {% set g = genre_slug|default('default') %}
+<a href="{{ base_url }}read/{{ book.id }}"
+   class="read-button {{ g in ['medieval-fantastique', 'fantastique'] ? 'rpgui-button' : '' }} {{ g == 'aventure' ? 'nes-btn is-success' : '' }}"
+   {{ g == 'science-fiction' ? 'data-augmented-ui="tl-clip br-clip border"' : '' }}>
+    Lire
+</a>
             </div>
         </div>
 

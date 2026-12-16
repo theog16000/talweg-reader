@@ -1,0 +1,254 @@
+/* ==========================================================
+   PAGE RÉGLAGES
+   ========================================================== */
+.settings {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+.settings h1 {
+    margin: 0;
+}
+
+.settings-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.settings-group h2 {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.settings-card {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.settings-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.settings-row + .settings-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+.settings-row--profile {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-radius: 15px;
+}
+
+.settings-avatar-circle {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #dcdad7;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.settings-avatar-circle .avatar-mini {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.settings-avatar-circle .avatar-stage-inner {
+    transform: translateY(10%);
+}
+
+.settings-profile-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.settings-profile-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.settings-sublabel {
+    font-size: 0.78rem;
+    color: #d0cdc7;
+}
+
+.settings-label {
+    flex: 1;
+    font-size: 1rem;
+}
+
+.settings-icon,
+.settings-arrow {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.settings-arrow {
+    opacity: 0.8;
+    transition: transform 0.2s ease;
+}
+
+.settings-row--btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.settings-row--btn.is-open .settings-arrow {
+    transform: rotate(90deg);
+}
+
+.settings-value {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.settings-row--danger,
+.settings-row--danger .settings-icon,
+.settings-row--danger .settings-label {
+    color: #ff6b6b;
+}
+
+.settings-drawer {
+    display: none;
+    padding: 12px 16px 16px;
+    background-color: rgba(0, 0, 0, 0.16);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    flex-direction: column;
+    gap: 10px;
+}
+
+.settings-drawer.is-open {
+    display: flex;
+}
+
+.settings-info-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.settings-help-text {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.settings-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.settings-pill {
+    flex: 1;
+    min-width: 60px;
+    height: 34px;
+    border: none;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.settings-pill.active {
+    background-color: #d92b2b;
+}
+
+.settings-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 999px;
+    background-color: #d92b2b;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.settings-mini-btn--danger {
+    background-color: #55514b;
+}
+
+/* Thème clair Réglages */
+html.theme-light .settings h1,
+html.theme-light .settings-row {
+    color: #1f1d1a;
+}
+
+html.theme-light .settings-group h2 {
+    color: #5c5750;
+}
+
+html.theme-light .settings-card,
+html.theme-light .settings-row--profile {
+    background-color: #ffffff;
+    border: 1px solid #e2dcd0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+html.theme-light .settings-sublabel,
+html.theme-light .settings-value {
+    color: #6b665f;
+}
+
+html.theme-light .settings-drawer {
+    background-color: #f7f5f0;
+    border-top-color: #e4dfd5;
+}
+
+html.theme-light .settings-info-line,
+html.theme-light .settings-help-text {
+    color: #2b2926;
+}
+
+html.theme-light .settings-pill {
+    background-color: #e4dfd5;
+    color: #1f1d1a;
+}
+
+html.theme-light .settings-pill.active {
+    background-color: #d92b2b;
+    color: #ffffff;
+}

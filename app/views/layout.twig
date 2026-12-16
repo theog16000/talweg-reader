@@ -8,10 +8,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
-    <link rel="stylesheet" href="{{ base_url }}assets/css/reader.css">
-    {% block head %}{% endblock %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Creepster&family=Orbitron:wght@600;800&family=Patrick+Hand&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@600;800&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="{{ base_url }}assets/css/base.css">
+<link rel="stylesheet" href="{{ base_url }}assets/css/home.css">
+<link rel="stylesheet" href="{{ base_url }}assets/css/library.css">
+<link rel="stylesheet" href="{{ base_url }}assets/css/reader.css">
+<link rel="stylesheet" href="{{ base_url }}assets/css/gamification.css">
+<link rel="stylesheet" href="{{ base_url }}assets/css/settings.css">    {% block head %}{% endblock %}
 </head>
-<body>
+<body data-genre="{{ genre_slug|default('default') }}">
 
     {% include 'components/header.twig' %}
 

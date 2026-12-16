@@ -389,4 +389,21 @@ class BookModel
 
         return $data;
     }
+
+    /** Retourne le slug du genre principal d'un livre (ex: 'medieval-fantastique', 'horreur', 'science-fiction') */
+    public function getPrimaryGenreSlug(int $bookId): string
+    {
+        $row = $this->db->fetchRow(
+            'SELECT g.slug
+             FROM book_genres bg
+             JOIN genres g ON g.id = bg.genre_id
+             WHERE bg.book_id = ?
+             ORDER BY bg.genre_id ASC
+             LIMIT 1',
+            [$bookId]
+        );
+
+        return $row ? (string) $row->getData()['slug'] : 'default';
+    }
 }
+

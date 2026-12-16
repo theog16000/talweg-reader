@@ -7,9 +7,9 @@ namespace App\Controller;
 use App\Model\BookFileModel;
 use App\Model\BookModel;
 use App\Model\BranchingReaderModel;
+use App\Model\BadgeModel;
 use flight\Engine;
 use flight\Session;
-use App\Model\BadgeModel;
 
 class BranchingReaderController
 {
@@ -19,13 +19,15 @@ class BranchingReaderController
         private BookModel $bookModel,
         private BookFileModel $bookFileModel,
         private Session $session,
-         private BadgeModel $badgeModel
-    ) {}
+        private BadgeModel $badgeModel
+    ) {
+    }
 
     public function read(array $book, array $bookData): void
     {
-        $userId = (int) $this->session->get('user_id');
-        $bookId = (int) $book['id'];
+        $userId    = (int) $this->session->get('user_id');
+        $bookId    = (int) $book['id'];
+        $genreSlug = $this->bookModel->getPrimaryGenreSlug($bookId);
 
         $reading = $this->branchingReaderModel->findReading(
             $userId,
@@ -33,17 +35,18 @@ class BranchingReaderController
         );
 
         if ($reading === null) {
-
             $prologue = trim(
                 (string) ($bookData['meta']['prologue'] ?? '')
             );
 
             if ($prologue !== '') {
                 $this->app->render('readers/branching-prologue', [
-                    'title' => $book['title'],
-                    'book' => $book,
-                    'prologue' => $prologue,
-                    'username' => $this->session->get('username'),
+                    'title'       => $book['title'],
+                    'book'        => $book,
+                    'prologue'    => $prologue,
+                    'genre_slug'  => $genreSlug,
+                    'username'    => $this->session->get('username'),
+                    'user_avatar' => $this->session->get('avatar'),
                 ]);
 
                 return;
@@ -66,11 +69,13 @@ class BranchingReaderController
         $node = $bookData['nodes'][$nodeKey];
 
         $this->app->render('readers/branching', [
-            'title' => $book['title'],
-            'book' => $book,
-            'node' => $node,
-            'nodeKey' => $nodeKey,
-            'username' => $this->session->get('username'),
+            'title'       => $book['title'],
+            'book'        => $book,
+            'node'        => $node,
+            'nodeKey'     => $nodeKey,
+            'genre_slug'  => $genreSlug,
+            'username'    => $this->session->get('username'),
+            'user_avatar' => $this->session->get('avatar'),
         ]);
     }
 
@@ -125,7 +130,6 @@ class BranchingReaderController
             return;
         }
 
-        // On ne démarre pas une seconde fois une lecture existante.
         $reading = $this->branchingReaderModel->findReading(
             $userId,
             $bookId
@@ -143,112 +147,102 @@ class BranchingReaderController
     }
 
     public function choose(string $id): void
-{
-    $bookId = (int) $id;
-    $userId = (int) $this->session->get('user_id');
+    {
+        $bookId = (int) $id;
+        $userId = (int) $this->session->get('user_id');
 
-    // Le livre doit appartenir à l'utilisateur.
-    $book = $this->bookModel->findForUser($bookId, $userId);
+        $book = $this->bookModel->findForUser($bookId, $userId);
 
-    if ($book === null) {
-        $this->app->halt(404, 'Livre introuvable dans votre bibliothèque.');
-        return;
-    }
-
-    // Chargement du JSON du livre.
-    $bookData = $this->bookFileModel->load($book);
-
-    if ($bookData === null) {
-        $this->app->halt(404, 'Fichier du livre introuvable ou invalide.');
-        return;
-    }
-
-    // Sécurité : cette route est réservée au branching_core.
-    if (($bookData['core'] ?? null) !== 'branching_core') {
-        $this->app->halt(400, 'Ce livre ne correspond pas au lecteur branching_core.');
-        return;
-    }
-
-    // Une lecture doit déjà être en cours.
-    $reading = $this->branchingReaderModel->findReading(
-        $userId,
-        $bookId
-    );
-
-    if ($reading === null) {
-        $this->app->halt(400, 'Aucune lecture en cours.');
-        return;
-    }
-
-    if ($reading['completed_at'] !== null) {
-        $this->app->halt(400, 'Cette lecture est terminée.');
-        return;
-    }
-
-    // Nœud sur lequel se trouve réellement le lecteur.
-    $currentNodeKey = (string) $reading['current_node_key'];
-
-    if (!isset($bookData['nodes'][$currentNodeKey])) {
-        $this->app->halt(500, 'Nœud courant introuvable.');
-        return;
-    }
-
-    $currentNode = $bookData['nodes'][$currentNodeKey];
-
-    // Destination demandée par le formulaire.
-    $target = (string) ($this->app->request()->data->target ?? '');
-
-    if ($target === '') {
-        $this->app->halt(400, 'Destination manquante.');
-        return;
-    }
-
-    // Vérification que cette destination correspond réellement
-    // à l'un des choix proposés depuis le nœud courant.
-    $allowed = false;
-
-    foreach ($currentNode['choices'] ?? [] as $choice) {
-        if ((string) ($choice['target'] ?? '') === $target) {
-            $allowed = true;
-            break;
+        if ($book === null) {
+            $this->app->halt(404, 'Livre introuvable dans votre bibliothèque.');
+            return;
         }
+
+        $bookData = $this->bookFileModel->load($book);
+
+        if ($bookData === null) {
+            $this->app->halt(404, 'Fichier du livre introuvable ou invalide.');
+            return;
+        }
+
+        if (($bookData['core'] ?? null) !== 'branching_core') {
+            $this->app->halt(400, 'Ce livre ne correspond pas au lecteur branching_core.');
+            return;
+        }
+
+        $reading = $this->branchingReaderModel->findReading(
+            $userId,
+            $bookId
+        );
+
+        if ($reading === null) {
+            $this->app->halt(400, 'Aucune lecture en cours.');
+            return;
+        }
+
+        if ($reading['completed_at'] !== null) {
+            $this->app->halt(400, 'Cette lecture est terminée.');
+            return;
+        }
+
+        $currentNodeKey = (string) $reading['current_node_key'];
+
+        if (!isset($bookData['nodes'][$currentNodeKey])) {
+            $this->app->halt(500, 'Nœud courant introuvable.');
+            return;
+        }
+
+        $currentNode = $bookData['nodes'][$currentNodeKey];
+        $target      = (string) ($this->app->request()->data->target ?? '');
+
+        if ($target === '') {
+            $this->app->halt(400, 'Destination manquante.');
+            return;
+        }
+
+        $allowed = false;
+
+        foreach ($currentNode['choices'] ?? [] as $choice) {
+            if ((string) ($choice['target'] ?? '') === $target) {
+                $allowed = true;
+                break;
+            }
+        }
+
+        if (!$allowed) {
+            $this->app->halt(400, 'Choix invalide.');
+            return;
+        }
+
+        if (!isset($bookData['nodes'][$target])) {
+            $this->app->halt(500, 'Nœud cible introuvable.');
+            return;
+        }
+
+        $this->branchingReaderModel->moveToNode(
+            (int) $reading['id'],
+            $target
+        );
+
+        $targetNode = $bookData['nodes'][$target];
+
+        if (($targetNode['type'] ?? null) === 'ending') {
+            $before = $this->badgeModel->findForUser($userId);
+
+            $this->branchingReaderModel->completeReading((int) $reading['id']);
+
+            if (method_exists($this->badgeModel, 'newlyUnlocked')) {
+                $unlocked = $this->badgeModel->newlyUnlocked(
+                    $before,
+                    $this->badgeModel->findForUser($userId)
+                );
+
+                if ($unlocked) {
+                    $this->session->set('new_badges', $unlocked);
+                }
+            }
+        }
+
+        $this->app->redirect('/read/' . $bookId);
     }
-
-    if (!$allowed) {
-        $this->app->halt(400, 'Choix invalide.');
-        return;
-    }
-
-    // Le nœud cible doit exister.
-    if (!isset($bookData['nodes'][$target])) {
-        $this->app->halt(500, 'Nœud cible introuvable.');
-        return;
-    }
-
-    // Déplacement + inscription dans l'historique.
-    $this->branchingReaderModel->moveToNode(
-        (int) $reading['id'],
-        $target
-    );
-
-   $targetNode = $bookData['nodes'][$target];
-
-if (($targetNode['type'] ?? null) === 'ending') {
-    $before = $this->badgeModel->findForUser($userId);
-
-    $this->branchingReaderModel->completeReading((int) $reading['id']);
-
-    $unlocked = $this->badgeModel->newlyUnlocked(
-        $before,
-        $this->badgeModel->findForUser($userId)
-    );
-
-    if ($unlocked) {
-        $this->session->set('new_badges', $unlocked);
-    }
-}
-
-    // Recharge la page de lecture.
-    $this->app->redirect('/read/' . $bookId);
-}
 }

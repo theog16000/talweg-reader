@@ -33,10 +33,14 @@ class BookController
             $book['saved'] = $this->bookModel->findForUser((int) $book['id'], $userId) !== null;
         }
 
+        $genreSlug = $this->bookModel->getPrimaryGenreSlug((int) $book['id']);
+
         $this->app->render('resume', [
-            'title'    => $book['title'],
-            'username' => $this->session->get('username'),
-            'book'     => $book,
+            'title'       => $book['title'],
+            'username'    => $this->session->get('username'),
+            'user_avatar' => $this->session->get('avatar'),
+            'book'        => $book,
+            'genre_slug'  => $genreSlug,
         ]);
     }
 
@@ -64,12 +68,13 @@ class BookController
         }, $books);
 
         $this->app->render('bookshop', [
-            'title'    => 'Librairie',
-            'username' => $this->session->get('username'),
-            'books'    => $books,
-            'genres'   => $this->bookModel->findGenres(),
-            'genre'    => $genre,
-            'q'        => $search,
+            'title'       => 'Librairie',
+            'username'    => $this->session->get('username'),
+            'user_avatar' => $this->session->get('avatar'),
+            'books'       => $books,
+            'genres'      => $this->bookModel->findGenres(),
+            'genre'       => $genre,
+            'q'           => $search,
         ]);
     }
 

@@ -3,23 +3,18 @@
 {% block navbar %}{% endblock %}
 
 {% block body %}
-
-{% set book_cover = book.cover ?? 'assets/img/image2.jpg' %}
+{% set g = genre_slug|default('default') %}
+{% set cover_path = book.cover ?? book.image ?? 'img/image2.jpg' %}
 
 <div class="book-ambient-bg book-ambient-bg--reader" aria-hidden="true">
-    <img src="{{ base_url }}{{ book_cover }}" alt="">
+    <img src="{{ cover_path starts with 'http' ? cover_path : base_url ~ cover_path }}" alt="">
 </div>
-{% if book is defined and (book.cover ?? book.image ?? null) %}
-    {% set cover_path = book.cover ?? book.image %}
-    <div class="book-ambient-bg" aria-hidden="true">
-        <img src="{{ cover_path starts with 'http' ? cover_path : base_url ~ cover_path }}" alt="">
-    </div>
-{% endif %}
+
 {% include 'components/retour.twig' %}
 <h1>{{ book.title }}</h1>
 
-<article class="reader-node">
-    
+<article class="reader-node" data-genre="{{ g }}">
+
     {% if node.title is defined and node.title %}
         <h2>{{ node.title }}</h2>
     {% endif %}
@@ -41,7 +36,11 @@
                         value="{{ choice.target }}"
                     >
 
-                    <button type="submit" class="submit">
+                    <button
+                        type="submit"
+                        class="submit {{ g in ['medieval-fantastique', 'fantastique'] ? 'rpgui-button' : '' }} {{ g == 'aventure' ? 'nes-btn is-success' : '' }}"
+                        {{ g == 'science-fiction' ? 'data-augmented-ui="tl-clip br-clip tr-2-clip-x bl-2-clip-x border"' : '' }}
+                    >
                         {{ choice.text }}
                     </button>
                 </form>

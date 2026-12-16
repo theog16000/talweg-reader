@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aperçu des boutons — Talweg Reader</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@600;800&family=Patrick+Hand&display=swap">
+    <link rel="stylesheet" href="assets/css/reader.css">
+    <style>
+        .showcase { max-width: 520px; margin: 28px auto; padding: 0 16px 80px; display: flex; flex-direction: column; gap: 10px; }
+        .genre-tag { margin: 22px 0 2px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b5b0a8; }
+    </style>
+</head>
+<body>
+    <div class="showcase">
+        <div class="genre-tag">Médiéval-Fantastique / Fantastique</div>
+        <div data-genre="medieval-fantastique">
+            <button type="button" class="submit">Dégainer l'épée runique et affronter le gardien</button>
+            <button type="button" class="submit">Invoquer le bouclier d'ombre de l'Archimage</button>
+        </div>
+
+        <div class="genre-tag">Science-Fiction</div>
+        <div data-genre="science-fiction">
+            <button type="button" class="submit">Activer les propulseurs auxiliaires vers le sas B-4</button>
+            <button type="button" class="submit">Pirater le terminal central de la station orbitale</button>
+        </div>
+
+        <div class="genre-tag">Aventure</div>
+        <div data-genre="aventure">
+            <button type="button" class="submit">Traverser le pont suspendu au-dessus du gouffre</button>
+            <button type="button" class="submit">Suivre la carte vers le temple englouti</button>
+        </div>
+
+        <div class="genre-tag">Horreur / Thriller</div>
+        <div data-genre="horreur">
+            <button type="button" class="submit">Ouvrir la porte de la cave malgré les grattements</button>
+            <button type="button" class="submit">Éteindre la lampe torche et se cacher dans l'ombre</button>
+        </div>
+
+        <div class="genre-tag">Historique / Mystère</div>
+        <div data-genre="historique">
+            <button type="button" class="submit">Briser le sceau de cire du manuscrit oublié</button>
+            <button type="button" class="submit">Interroger l'apothicaire dans la ruelle sombre</button>
+        </div>
+    </div>
+</body>
+</html>
