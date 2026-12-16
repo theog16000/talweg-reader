@@ -1,4 +1,4 @@
-# Récapitulatif des modifications — Talweg Reader
+# Récapitulatif des modifications - Talweg Reader
 
 Ce document synthétise l'ensemble des évolutions, corrections techniques et harmonisations d'interface réalisées sur les différentes pages et composants de l'application **Talweg Reader (nom à revoir)**.
 
