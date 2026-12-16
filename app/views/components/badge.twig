@@ -1,0 +1,26 @@
+{% set percent = badge.total > 0 ? ((badge.obtained / badge.total) * 100)|round : 0 %}
+{% set is_max = badge.unlocked and badge.level == 'or' %}
+
+<article class="badge {{ badge.unlocked ? '' : 'badge--locked' }} {{ is_max ? 'badge--complete' : '' }}"
+         style="--badge-bg: {{ badge.unlocked ? badge.color : '#2f2f37' }}; --badge-border: {{ badge.unlocked ? badge.border : '#4b4b57' }};">
+
+    <div class="badge-visual">
+        <img src="{{ base_url }}assets/img/badges/{{ badge.image }}" alt="{{ badge.name }}">
+
+        {% if badge.unlocked and badge.level %}
+            <span class="badge-level badge-level--{{ badge.level }}">
+                {{ badge.level|capitalize }}
+            </span>
+        {% else %}
+            <span class="badge-level badge-level--locked">Verrouillé</span>
+        {% endif %}
+    </div>
+
+    <div class="badge-progress">
+        <small>{{ badge.name }} ({{ badge.obtained }}/{{ badge.total }})</small>
+        <div class="progress-bar">
+            <div class="progress" style="width: {{ percent > 100 ? 100 : percent }}%;"></div>
+        </div>
+    </div>
+
+</article>

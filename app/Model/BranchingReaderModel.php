@@ -106,7 +106,7 @@ class BranchingReaderModel
         $this->db->runQuery(
             'UPDATE branching_readings
             SET path = ?,
-                completed_at = NOW()
+                completed_at = CURRENT_TIMESTAMP
             WHERE id = ?
             AND completed_at IS NULL',
             [$pathJson, $readingId]

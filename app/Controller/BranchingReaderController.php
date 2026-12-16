@@ -9,6 +9,7 @@ use App\Model\BookModel;
 use App\Model\BranchingReaderModel;
 use flight\Engine;
 use flight\Session;
+use App\Model\BadgeModel;
 
 class BranchingReaderController
 {
@@ -17,7 +18,8 @@ class BranchingReaderController
         private BranchingReaderModel $branchingReaderModel,
         private BookModel $bookModel,
         private BookFileModel $bookFileModel,
-        private Session $session
+        private Session $session,
+         private BadgeModel $badgeModel
     ) {}
 
     public function read(array $book, array $bookData): void
@@ -229,16 +231,22 @@ class BranchingReaderController
         $target
     );
 
-    $targetNode = $bookData['nodes'][$target];
+   $targetNode = $bookData['nodes'][$target];
 
-    if (
-        ($targetNode['type'] ?? null) === 'ending'
-        && ($targetNode['endingType'] ?? null) === 'victory'
-    ) {
-        $this->branchingReaderModel->completeReading(
-            (int) $reading['id']
-        );
+if (($targetNode['type'] ?? null) === 'ending') {
+    $before = $this->badgeModel->findForUser($userId);
+
+    $this->branchingReaderModel->completeReading((int) $reading['id']);
+
+    $unlocked = $this->badgeModel->newlyUnlocked(
+        $before,
+        $this->badgeModel->findForUser($userId)
+    );
+
+    if ($unlocked) {
+        $this->session->set('new_badges', $unlocked);
     }
+}
 
     // Recharge la page de lecture.
     $this->app->redirect('/read/' . $bookId);

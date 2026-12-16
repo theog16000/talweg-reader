@@ -9,8 +9,6 @@ use App\Model\BookModel;
 use flight\Engine;
 use flight\Session;
 
-use App\Controller\BranchingReaderController;
-
 class ReaderController
 {
     public function __construct(
@@ -26,15 +24,20 @@ class ReaderController
         $bookId = (int) $id;
         $userId = (int) $this->session->get('user_id');
 
-        // Le livre doit appartenir à la bibliothèque de l'utilisateur.
         $book = $this->bookModel->findForUser($bookId, $userId);
 
         if ($book === null) {
-            $this->app->halt(404, 'Livre introuvable dans votre bibliothèque.');
-            return;
+            // Livre consulté depuis la librairie : on l'ajoute à la bibliothèque.
+            $book = $this->bookModel->findById($bookId);
+
+            if ($book === null) {
+                $this->app->halt(404, 'Livre introuvable.');
+                return;
+            }
+
+            $this->bookModel->addToLibrary($userId, $bookId);
         }
 
-        // Chargement du fichier JSON portable.
         $bookData = $this->bookFileModel->load($book);
 
         if ($bookData === null) {
@@ -42,10 +45,7 @@ class ReaderController
             return;
         }
 
-        // C'est le JSON qui détermine le lecteur à utiliser.
-        $core = $bookData['core'] ?? null;
-
-        switch ($core) {
+        switch ($bookData['core'] ?? null) {
             case 'branching_core':
                 $this->branchingReaderController->read($book, $bookData);
                 return;

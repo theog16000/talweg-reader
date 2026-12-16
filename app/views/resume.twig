@@ -1,6 +1,14 @@
 {% extends 'layout.twig' %}
 
 {% block body %}
+    {% set book_cover = book.cover ?? 'assets/img/image2.jpg' %}
+    {% set book_genres = book.genres ?? [] %}
+    {% set book_authors = book.authors is iterable ? book.authors|join(', ') : (book.authors ?? '') %}
+
+    <div class="book-ambient-bg" aria-hidden="true">
+        <img src="{{ base_url }}{{ book_cover }}" alt="">
+    </div>
+
     <div class="resume-container">
 
         {% include 'components/retour.twig' %}
@@ -9,25 +17,35 @@
             <div class="resume-livre">
                 <img
                     class="resume-cover"
-                    src="{{ base_url }}{{ book.cover ?? 'assets/img/image2.jpg' }}"
+                    src="{{ base_url }}{{ book_cover }}"
                     alt="{{ book.title }}"
                 >
 
                 <h1 class="resume-title">{{ book.title }}</h1>
-                <h2 class="resume-authors">{{ book.authors ?? '' }}</h2>
+                <h2 class="resume-authors">{{ book_authors }}</h2>
+
+                {% if book_genres is not empty %}
+                    <div class="resume-genres">
+                        {% for g in book_genres %}
+                            <span class="resume-genre">{{ g }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
             </div>
         </div>
 
         <div class="resume-details">
-            <span>A propos de l'auteur</span>
+            <span>À propos de l'auteur</span>
             <p>{{ book.authorNote ?: "Aucune information sur l'auteur." }}</p>
 
             <span>Résumé</span>
-            <p>{{ book.description ?: "Aucun résumé disponible" }}</p>
+            <p>{{ book.description ?: "Aucun résumé disponible." }}</p>
 
             <div class="resume-actions">
                 <a class="read-button" href="{{ base_url }}read/{{ book.id }}">LIRE</a>
-                <button class="save-button">Enregistrer</button>
+                <button type="button" class="save-button {{ book.saved ? 'is-saved' : '' }}">
+                    {{ book.saved ? 'Enregistré' : 'Enregistrer' }}
+                </button>
             </div>
         </div>
 

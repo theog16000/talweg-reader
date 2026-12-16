@@ -1,0 +1,28 @@
+<div class="reprise-lecture">
+    <div class="reprise-cover">
+    <img src="{{ base_url }}{{ current_book.cover ?? recent_books[0].cover ?? 'img/image2.jpg' }}" alt="">
+</div>
+    
+    <div class="livre-details">
+        <span class="reprise-label">REPRENDRE LA LECTURE</span>
+        <h3>{{ last_book.title }}</h3>
+        <h4>{{ last_book.authors ?? authors[last_book.slug] ?? 'Auteur inconnu' }}</h4>
+
+        {% if last_book.progress is defined %}
+            <div class="progression-wrapper">
+                <span class="progression-texte">
+                    {% if last_book.chapter is defined %}Chapitre {{ last_book.chapter }} &nbsp;-&nbsp; {% endif %}{{ last_book.progress }}% lu
+                </span>
+                <div class="progression-container">
+                    <div class="progression-bar" style="width: {{ last_book.progress }}%;"></div>
+                </div>
+            </div>
+        {% elseif last_book.current_page is defined and last_book.total_pages is defined %}
+            <span class="progression-texte">Page {{ last_book.current_page }} / {{ last_book.total_pages }}</span>
+        {% endif %}
+
+        <a href="{{ base_url }}read/{{ last_book.id }}" class="btn-reprendre">
+            Continuer
+        </a>
+    </div>
+</div>

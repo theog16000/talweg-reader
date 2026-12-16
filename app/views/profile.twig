@@ -1,0 +1,164 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Profil — Talweg Reader{% endblock %}
+
+{% block body %}
+<div class="profile-container">
+
+    {# 1. Carte Profil & Progression XP #}
+    <section class="profile-card">
+        <div class="profile-avatar">
+            {% include 'components/avatar-mini.twig' %}
+        </div>
+
+        <div class="profile-info">
+            <h1 class="profile-name">{{ username ?? user.username ?? 'Lecteur' }}</h1>
+
+            <div class="profile-xp-meta">
+                <span class="profile-level">
+                    Niveau {{ user.level }} &bull; {{ user.rank }}
+                </span>
+                <span class="profile-xp-count">
+                    {{ user.xp }}/{{ user.next_level_xp }} XP
+                </span>
+            </div>
+
+            <div class="profile-xp-bar">
+                <div class="profile-xp-fill" style="width: {{ user.xp_percent > 100 ? 100 : user.xp_percent }}%;"></div>
+            </div>
+        </div>
+    </section>
+
+    {# 2. Badges débloqués #}
+    <section class="profile-section">
+        <div class="profile-section-header">
+            <h2>Badges débloqués</h2>
+            <a href="{{ base_url }}award" class="cta">Voir tout</a>
+        </div>
+
+        <div class="profile-badges-grid">
+            {% for i in 0..2 %}
+                {% set badge = badges[i] ?? null %}
+                {% if badge and badge.unlocked %}
+                    <div class="profile-badge-slot unlocked"
+                         style="background-color: {{ badge.color }}; border: 3px solid {{ badge.border }};"
+                         title="{{ badge.name }} ({{ badge.level }})">
+                        <img src="{{ base_url }}assets/img/badges/{{ badge.image }}" alt="{{ badge.name }}">
+                    </div>
+                {% else %}
+                    <div class="profile-badge-slot locked" title="{{ badge ? badge.name ~ ' (' ~ badge.obtained ~ '/' ~ badge.total ~ ')' : 'Badge verrouillé' }}">
+                        <span>?</span>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+
+    {# 3. Équipement (cliquer équipe ou retire l'objet) #}
+    <section class="profile-section">
+        <div class="profile-section-header profile-section-header--inline">
+            <h2>Equipement</h2>
+            <a href="{{ base_url }}avatar" class="cta">Personnaliser</a>
+        </div>
+
+        <div class="profile-pills" data-target="equipment-grid">
+            <button type="button" class="profile-pill active" data-category="all">Tout</button>
+            <button type="button" class="profile-pill" data-category="hat">Haut de tête</button>
+            <button type="button" class="profile-pill" data-category="face">Visage</button>
+            <button type="button" class="profile-pill" data-category="hand">Objet</button>
+        </div>
+
+        <div class="profile-grid-3" id="equipment-grid">
+            {% for item in equipments %}
+                {% set is_equipped = (equipped_file == item.file) %}
+                <form method="post" action="{{ base_url }}profile/equip" class="profile-slot-form" data-category="{{ item.category }}">
+                    <input type="hidden" name="file" value="{{ item.file }}">
+                    <button type="submit"
+                            class="profile-item-slot {{ is_equipped ? 'is-equipped' : '' }}"
+                            title="{{ is_equipped ? 'Retirer ' ~ item.label : 'Équiper ' ~ item.label }}">
+                        <img src="{{ base_url }}{{ item.image }}" alt="{{ item.label }}">
+                        <span class="slot-badge {{ is_equipped ? 'slot-badge--active' : '' }}">
+                            {{ is_equipped ? 'Équipé' : 'Équiper' }}
+                        </span>
+                    </button>
+                </form>
+            {% endfor %}
+
+            {# Complète jusqu'à 3 cases minimum pour garder le design #}
+            {% if equipments|length < 3 %}
+                {% for i in (equipments|length)..2 %}
+                    <div class="profile-item-slot profile-item-slot--empty" data-category="all"></div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </section>
+
+    {# 4. Boutique (débloquable selon le niveau atteint) #}
+    <section class="profile-section">
+        <div class="profile-section-header">
+            <h2>Boutique</h2>
+            <span class="cta">Niv. {{ user.level }}</span>
+        </div>
+
+        <div class="profile-pills profile-pills--equal" data-target="shop-grid">
+            <button type="button" class="profile-pill active" data-category="hat">Haut de tête</button>
+            <button type="button" class="profile-pill" data-category="face">Visage</button>
+        </div>
+
+        <div class="profile-grid-3" id="shop-grid">
+            {% for product in shop_items %}
+                <div class="profile-slot-wrapper" data-category="{{ product.category }}">
+                    {% if product.can_unlock %}
+                        <form method="post" action="{{ base_url }}profile/buy" class="profile-slot-form">
+                            <input type="hidden" name="file" value="{{ product.file }}">
+                            <button type="submit" class="profile-item-slot profile-item-slot--buyable" title="Débloquer {{ product.label }}">
+                                <img src="{{ base_url }}{{ product.image }}" alt="{{ product.label }}">
+                                <span class="slot-badge slot-badge--buy">Obtenir</span>
+                            </button>
+                        </form>
+                    {% elseif product.owned %}
+                        <div class="profile-item-slot profile-item-slot--owned" title="{{ product.label }} (Dans votre équipement)">
+                            <img src="{{ base_url }}{{ product.image }}" alt="{{ product.label }}">
+                            <span class="slot-badge">Acquis</span>
+                        </div>
+                    {% else %}
+                        <div class="profile-item-slot profile-item-slot--locked" title="Requiert le niveau {{ product.req_level }}">
+                            <img src="{{ base_url }}{{ product.image }}" alt="{{ product.label }}">
+                            <span class="slot-badge slot-badge--lock">Niv. {{ product.req_level }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+
+<script nonce="{{ csp_nonce }}">
+(function () {
+    document.querySelectorAll('.profile-pills').forEach(pillBar => {
+        const targetId = pillBar.dataset.target;
+        const grid = targetId ? document.getElementById(targetId) : null;
+
+        function filterGrid(cat) {
+            if (!grid) return;
+            Array.from(grid.children).forEach(el => {
+                const itemCat = el.dataset.category || 'all';
+                el.style.display = (cat === 'all' || itemCat === cat) ? '' : 'none';
+            });
+        }
+
+        const initial = pillBar.querySelector('.profile-pill.active');
+        if (initial) filterGrid(initial.dataset.category);
+
+        pillBar.addEventListener('click', (e) => {
+            const btn = e.target.closest('.profile-pill');
+            if (!btn) return;
+            pillBar.querySelectorAll('.profile-pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            filterGrid(btn.dataset.category);
+        });
+    });
+})();
+</script>
+{% endblock %}

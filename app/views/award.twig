@@ -1,0 +1,69 @@
+{% extends 'layout.twig' %}
+
+{% set active_page = 'award' %}
+
+{% block title %}Récompenses — Talweg Reader{% endblock %}
+
+{% block body %}
+{% set unlocked_count = badges|filter(b => b.unlocked)|length %}
+
+<h1 class="collect-title">Collections</h1>
+<p class="collect-subtitle">
+    Complète les collections et débloque des récompenses exclusives !
+    <strong>({{ unlocked_count }}/{{ badges|length }} obtenus)</strong>
+</p>
+
+<div class="collect-buttons">
+    <button type="button" class="active" data-filter="unlocked">Mes Collections ({{ unlocked_count }})</button>
+    <button type="button" data-filter="all">Toutes les collections ({{ badges|length }})</button>
+</div>
+
+<div class="badge-container" id="badges-grid">
+    {% for badge in badges %}
+        <div class="badge-slot" data-unlocked="{{ badge.unlocked ? '1' : '0' }}">
+            {% include 'components/badge.twig' with { badge: badge } %}
+        </div>
+    {% endfor %}
+</div>
+
+<p class="badges-empty-msg is-hidden" id="badges-empty">
+    Aucun badge obtenu pour le moment. Termine un livre ou monte de niveau pour débloquer ton premier badge !
+</p>
+
+<script nonce="{{ csp_nonce }}">
+(function () {
+    const buttons  = document.querySelectorAll('.collect-buttons button');
+    const slots    = document.querySelectorAll('#badges-grid .badge-slot');
+    const emptyMsg = document.getElementById('badges-empty');
+
+    function applyFilter(filter) {
+        let visibleCount = 0;
+
+        slots.forEach(slot => {
+            const isUnlocked = slot.dataset.unlocked === '1';
+            const show = (filter === 'all') || isUnlocked;
+            slot.style.display = show ? '' : 'none';
+            if (show) visibleCount++;
+        });
+
+        if (emptyMsg) {
+            emptyMsg.classList.toggle('is-hidden', visibleCount > 0);
+        }
+    }
+
+    // Applique le filtre actif dès le chargement ("Mes Collections")
+    const initialBtn = document.querySelector('.collect-buttons button.active');
+    if (initialBtn) {
+        applyFilter(initialBtn.dataset.filter);
+    }
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applyFilter(btn.dataset.filter);
+        });
+    });
+})();
+</script>
+{% endblock %}

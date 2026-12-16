@@ -84,4 +84,13 @@ require __DIR__ . $ds . 'services.php';
 $router = $app->router();
 require __DIR__ . $ds . 'routes.php';
 
+$avatar = $session->get('avatar') ?? [
+    'base' => 'base_1.png',
+    'hair' => 'hair_1.png',
+    'accessory' => null,
+];
+
+// Rend la variable {{ user_avatar }} disponible dans TOUS les fichiers .twig
+$twig->addGlobal('user_avatar', $avatar);
+
 $app->start();

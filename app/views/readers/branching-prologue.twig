@@ -2,6 +2,12 @@
 
 {% block body %}
 
+{% set book_cover = book.cover ?? 'assets/img/image2.jpg' %}
+
+<div class="book-ambient-bg book-ambient-bg--reader" aria-hidden="true">
+    <img src="{{ base_url }}{{ book_cover }}" alt="">
+</div>
+
 <article class="reader">
 
     <h1>{{ book.title }}</h1>

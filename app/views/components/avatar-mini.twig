@@ -1,0 +1,15 @@
+{% set av = user_avatar ?? { base: 'base_1.png', hair: 'hair_1.png', accessory: null } %}
+{% set hair_class = av.hair ? av.hair|replace({'.png': '', '.PNG': '', '_': '-'})|lower : 'hair-1' %}
+{% set acc_class = av.accessory ? 'acc-' ~ av.accessory|replace({'.png': '', '.PNG': ''})|lower : '' %}
+
+<a href="{{ base_url }}profile" class="avatar-mini" title="Mon profil et ma boutique">
+    <span class="avatar-stage-inner">
+        <img class="layer-base" src="{{ base_url }}assets/img/avatar/bases/{{ av.base }}" alt="">
+        <img class="layer-hair {{ hair_class }}" src="{{ base_url }}assets/img/avatar/hairs/{{ av.hair }}" alt="">
+        {% if av.accessory %}
+            <img class="layer-accessory {{ acc_class }}"
+                 src="{{ base_url }}assets/img/avatar/accessories/{{ av.accessory }}"
+                 alt="">
+        {% endif %}
+    </span>
+</a>

@@ -3,46 +3,47 @@
 {% block title %}Bibliothèque — Talweg Reader{% endblock %}
 
 {% block body %}
+<div class="home-container">
 
-    <h1>Que penses-tu lire aujourd'hui ?</h1>
+    <h1 class="page-title">Que penses-tu lire aujourd'hui ?</h1>
 
     {% include 'components/search.twig' %}
 
-
-        <div class="derniere-lecture"
->
-            <h2>REPRENDRE OÙ TU AS ARRÊTÉ</h2>
-        </div>
-
-
-
-    <div class="plaisir-section">
-        <h2 class="plaisir">Cela pourrait te plaire</h2>
-        <a href="{{ base_url }}bookshop" class="cta">Voir plus</a>
-    </div>
-
-    {% if books is empty %}
-        <p>Votre bibliothèque est vide.</p>
+    {% if last_book is not empty %}
+        {% include 'components/reprise.twig' %}
     {% else %}
+        <p class="empty-msg">Aucune lecture en cours pour le moment.</p>
+    {% endif %}
 
-    <ul class="collection">
-    {% for book in books %}
-        <li>{% include 'components/livre.twig' %}</li>
-    {% endfor %}
-</ul>
-
- <div class="last-section">
-        <h2 class="last">Vos dernières lectures</h2>
-        <a href="{{ base_url }}bookshop" class="cta">Voir plus</a>
+    <div class="section-header">
+        <h2>Cela pourrait vous plaire</h2>
+        <a href="{{ base_url }}bookshop" class="cta">Voir tout</a>
     </div>
 
-
-<ul class="collection">
-    {% for book in books %}
-        <li>{% include 'components/livre.twig' %}</li>
-    {% endfor %}
-</ul>
-
+    {% if recommended is empty %}
+        <p class="empty-msg">Pas de nouvelle recommandation pour le moment.</p>
+    {% else %}
+        <ul class="collection">
+            {% for book in recommended %}
+                <li>{% include 'components/livre.twig' %}</li>
+            {% endfor %}
+        </ul>
     {% endif %}
-    
+
+    <div class="section-header">
+        <h2>Vos dernières lectures</h2>
+        <a href="{{ base_url }}library" class="cta">Voir tout</a>
+    </div>
+
+    {% if recent_books is empty %}
+        <p class="empty-msg">Vous n'avez encore rien lu.</p>
+    {% else %}
+        <ul class="collection">
+            {% for book in recent_books %}
+                <li>{% include 'components/livre.twig' %}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+</div>
 {% endblock %}

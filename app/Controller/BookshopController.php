@@ -17,26 +17,62 @@ class BookshopController
     ) {
     }
 
-    public function index(): void
+  public function index(): void
     {
         $userId = (int) $this->session->get('user_id');
+        $query  = $this->app->request()->query;
 
-        $books = $this->bookModel->findAvailableForUser($userId);
+        $activeGenre = trim((string) ($query->genre ?? ''));
+        $search      = trim((string) ($query->q ?? ''));
+
+        $books = $this->bookModel->findAllWithAuthors($userId, null, '');
+
+        $books = array_map(function (array $book): array {
+            $book['saved']       = $book['added_at'] !== null;
+            $book['finished']    = $book['completed_at'] !== null;
+            $book['added_label'] = $book['saved']
+                ? $this->formatDate((string) $book['added_at'])
+                : null;
+            return $book;
+        }, $books);
 
         $this->app->render('bookshop', [
-            'title' => 'Librairie',
+            'title'    => 'Librairie',
             'username' => $this->session->get('username'),
-            'books' => $books,
+            'books'    => $books,
+            'genres'   => $this->bookModel->findGenres(),
+            'genre'    => $activeGenre,
+            'q'        => $search,
         ]);
     }
 
     public function add(string $id): void
     {
         $userId = (int) $this->session->get('user_id');
-        $bookId = (int) $id;
 
-        $this->bookModel->addToLibrary($userId, $bookId);
+        $this->bookModel->addToLibrary($userId, (int) $id);
 
-        $this->app->redirect('bookshop');
+        $this->app->redirect('/bookshop');
+    }
+
+    public function remove(string $id): void
+    {
+        $userId = (int) $this->session->get('user_id');
+
+        $this->bookModel->removeFromLibrary($userId, (int) $id);
+
+        $this->app->redirect('/bookshop');
+    }
+
+    private function formatDate(string $date): string
+    {
+        $months = [
+            1 => 'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+            'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+        ];
+
+        $time = strtotime($date);
+
+        return date('j', $time) . ' ' . $months[(int) date('n', $time)] . ' ' . date('Y', $time);
     }
 }

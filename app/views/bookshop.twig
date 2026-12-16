@@ -4,31 +4,136 @@
 
 {% block body %}
 
-    <h1>Librairie</h1>
+    {% include 'components/search.twig' %}
 
-    {% if books is empty %}
+    <nav class="genre-tabs" id="genre-tabs" aria-label="Filtrer par genre">
+        <button type="button" class="genre-tab {{ genre is empty ? 'active' : '' }}" data-genre="all">Tout</button>
+        {% for g in genres %}
+            {% set genre_name = g.name ?? g.genre ?? g.label ?? g %}
+            <button type="button"
+                    class="genre-tab {{ genre|lower == genre_name|lower ? 'active' : '' }}"
+                    data-genre="{{ genre_name|lower }}">
+                {{ genre_name }}
+            </button>
+        {% endfor %}
+    </nav>
 
-        <p>Aucun livre disponible.</p>
+    <ul class="books" id="books-list">
+        {% for book in books %}
+            {% set book_genres = book.genres ?? [] %}
+            {% set book_authors = book.authors is iterable ? book.authors|join(', ') : (book.authors ?? '') %}
 
-    {% else %}
+            <li class="book"
+                data-genres="{{ book_genres|join('|')|lower }}"
+                data-title="{{ book.title|lower }}"
+                data-author="{{ book_authors|lower }}">
 
-        <ul>
-            {% for book in books %}
-                <li>
-                    <strong>{{ book.title }}</strong>
+                <a class="book-cover" href="{{ base_url }}resume/{{ book.book_uid }}">
+                    <img src="{{ base_url }}{{ book.cover ?? 'assets/img/image2.jpg' }}" alt="{{ book.title }}">
+                </a>
 
-                    <form
-                        method="post"
-                        action="{{ base_url }}bookshop/{{ book.id }}/add"
-                    >
-                        <button type="submit">
-                            Ajouter à ma bibliothèque
-                        </button>
-                    </form>
-                </li>
-            {% endfor %}
-        </ul>
+                <div class="book-info">
+                    <h3>{{ book.title }}</h3>
+                    <h4>{{ book_authors }}</h4>
 
-    {% endif %}
+                    {% if book_genres is not empty %}
+                        <div class="book-genres">
+                            {% for g in book_genres %}
+                                <span class="book-genre-badge">{{ g }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="book-actions">
+                        <span class="book-state {{ book.saved ? 'saved' : '' }}"
+                              title="{{ book.saved ? 'Enregistré' : 'Non enregistré' }}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 6 9 17l-5-5"/>
+                            </svg>
+                        </span>
+                    </div>
+
+                    {% if book.saved %}
+                        <p class="book-date">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+                            </svg>
+                            Enregistré le {{ book.added_label }}
+                        </p>
+                    {% endif %}
+                </div>
+            </li>
+        {% else %}
+            <li class="empty-msg">Aucun livre ne correspond.</li>
+        {% endfor %}
+    </ul>
+
+    <p id="no-filter-result" class="empty-msg" style="display: none;">
+        Aucun livre trouvé pour cette recherche ou ce genre.
+    </p>
+
+<script nonce="{{ csp_nonce }}">
+    (function () {
+        const tabsContainer = document.getElementById('genre-tabs');
+        const books = Array.from(document.querySelectorAll('#books-list .book'));
+        const emptyMsg = document.getElementById('no-filter-result');
+        const searchInput = document.querySelector('.recherche input, .search-bar input, form[role="search"] input, input[type="search"], input[type="text"]');
+
+        const initialActiveTab = tabsContainer ? tabsContainer.querySelector('.genre-tab.active') : null;
+        let activeGenre = initialActiveTab ? initialActiveTab.dataset.genre : 'all';
+
+        function applyFilters() {
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            let visibleCount = 0;
+
+            books.forEach(book => {
+                const genresList = (book.dataset.genres || '').split('|').filter(Boolean);
+                const title = book.dataset.title || '';
+                const author = book.dataset.author || '';
+
+                const matchGenre = activeGenre === 'all' || genresList.includes(activeGenre);
+                const matchSearch = !query || title.includes(query) || author.includes(query);
+
+                if (matchGenre && matchSearch) {
+                    book.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    book.style.display = 'none';
+                }
+            });
+
+            if (emptyMsg) {
+                emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+        }
+
+        if (tabsContainer) {
+            tabsContainer.addEventListener('click', (e) => {
+                const tab = e.target.closest('.genre-tab');
+                if (!tab) return;
+
+                tabsContainer.querySelectorAll('.genre-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                activeGenre = tab.dataset.genre;
+                applyFilters();
+            });
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applyFilters);
+            const parentForm = searchInput.closest('form');
+            if (parentForm) {
+                parentForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    applyFilters();
+                });
+            }
+        }
+
+        applyFilters();
+    })();
+    </script>
 
 {% endblock %}

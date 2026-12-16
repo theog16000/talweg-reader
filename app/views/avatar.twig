@@ -1,0 +1,128 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Mon Héro — Talweg Reader{% endblock %}
+
+{% block body %}
+<div class="avatar-studio">
+
+    <div class="avatar-studio-header">
+        <a href="{{ base_url }}profile" class="back-button" aria-label="Retour au profil">&larr;</a>
+        <h1>Personnaliser mon héros</h1>
+    </div>
+
+    <div class="avatar-stage">
+        <div class="avatar-preview">
+            <div class="avatar-stage-inner">
+                {% set init_hair_class = currentAvatar.hair ? currentAvatar.hair|replace({'.png': '', '.PNG': '', '_': '-'})|lower : 'hair-1' %}
+                {% set init_acc_class = currentAvatar.accessory ? 'acc-' ~ currentAvatar.accessory|replace({'.png': '', '.PNG': ''})|lower : 'is-hidden' %}
+
+                <img id="layer-base" class="layer-base" src="{{ base_url }}assets/img/avatar/bases/{{ currentAvatar.base }}" alt="Base">
+                <img id="layer-hair" class="layer-hair {{ init_hair_class }}" src="{{ base_url }}assets/img/avatar/hairs/{{ currentAvatar.hair }}" alt="Coiffure">
+                <img id="layer-accessory"
+                     class="layer-accessory {{ init_acc_class }}"
+                     src="{{ currentAvatar.accessory ? base_url ~ 'assets/img/avatar/accessories/' ~ currentAvatar.accessory : '' }}"
+                     alt="Accessoire">
+            </div>
+        </div>
+    </div>
+
+    <form method="post" action="{{ base_url }}avatar" id="avatar-form">
+        <input type="hidden" name="base" id="input-base" value="{{ currentAvatar.base }}">
+        <input type="hidden" name="hair" id="input-hair" value="{{ currentAvatar.hair }}">
+        <input type="hidden" name="accessory" id="input-accessory" value="{{ currentAvatar.accessory ?? '' }}">
+
+        <div class="studio-tabs">
+            <button type="button" class="studio-tab active" data-pane="pane-hairs">Coiffure</button>
+            <button type="button" class="studio-tab" data-pane="pane-accessories">Accessoires</button>
+        </div>
+
+        <div class="studio-pane active" id="pane-hairs">
+            <div class="item-grid">
+                {% for hair in catalog.hairs %}
+                    <button type="button"
+                            class="item-btn {{ currentAvatar.hair == hair ? 'active' : '' }}"
+                            data-type="hair"
+                            data-value="{{ hair }}">
+                        <img src="{{ base_url }}assets/img/avatar/hairs/{{ hair }}" alt="{{ hair }}">
+                    </button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="studio-pane" id="pane-accessories">
+            <div class="item-grid">
+                {% for acc in catalog.accessories %}
+                    {% set is_selected = (currentAvatar.accessory == acc.file) %}
+                    <button type="button"
+                            class="item-btn {{ is_selected ? 'active' : '' }} {{ not acc.unlocked ? 'is-locked' : '' }}"
+                            data-type="accessory"
+                            data-value="{{ acc.file ?? '' }}"
+                            {{ not acc.unlocked ? 'disabled' : '' }}
+                            title="{{ acc.unlocked ? acc.label : (acc.condition.label ?? 'Niveau ' ~ acc.req_level ~ ' requis') }}">
+                        {% if acc.file %}
+                            <img src="{{ base_url }}assets/img/avatar/accessories/{{ acc.file }}" alt="{{ acc.label }}">
+                            {% if not acc.unlocked %}
+                                <span class="item-lock-tag">
+                                    {{ acc.source == 'shop' ? 'Niv.' ~ acc.req_level : 'Badge' }}
+                                </span>
+                            {% endif %}
+                        {% else %}
+                            <span class="item-none-label">Aucun</span>
+                        {% endif %}
+                    </button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <button type="submit" class="studio-save-btn">Enregistrer mon héros</button>
+    </form>
+
+</div>
+
+<script nonce="{{ csp_nonce }}">
+(function () {
+    const baseUrl   = '{{ base_url }}';
+    const layerHair = document.getElementById('layer-hair');
+    const layerAcc  = document.getElementById('layer-accessory');
+    const inputHair = document.getElementById('input-hair');
+    const inputAcc  = document.getElementById('input-accessory');
+
+    document.querySelectorAll('.studio-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.studio-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.studio-pane').forEach(p => p.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById(tab.dataset.pane)?.classList.add('active');
+        });
+    });
+
+    document.querySelectorAll('.item-btn:not([disabled])').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const type = btn.dataset.type;
+            const val  = btn.dataset.value;
+
+            btn.closest('.item-grid').querySelectorAll('.item-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (type === 'hair') {
+                const hairClass = val.replace(/\.png$/i, '').replace('_', '-').toLowerCase();
+                inputHair.value = val;
+                layerHair.src = baseUrl + 'assets/img/avatar/hairs/' + val;
+                layerHair.className = 'layer-hair ' + hairClass;
+            } else if (type === 'accessory') {
+                inputAcc.value = val;
+                layerAcc.className = 'layer-accessory';
+                if (!val) {
+                    layerAcc.classList.add('is-hidden');
+                    layerAcc.src = '';
+                } else {
+                    const accClass = 'acc-' + val.replace(/\.png$/i, '').toLowerCase();
+                    layerAcc.src = baseUrl + 'assets/img/avatar/accessories/' + val;
+                    layerAcc.classList.add(accClass);
+                }
+            }
+        });
+    });
+})();
+</script>
+{% endblock %}

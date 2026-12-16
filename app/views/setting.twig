@@ -1,0 +1,337 @@
+{% extends 'layout.twig' %}
+
+{% set active_page = 'settings' %}
+
+{% block title %}Réglages — Talweg Reader{% endblock %}
+
+{% block body %}
+<div class="settings">
+    <h1>Réglages</h1>
+
+    {# Profil avec vrai mini-avatar #}
+    {# Profil avec vrai mini-avatar #}
+    <div class="settings-row settings-row--profile">
+        <div class="settings-avatar-circle">
+            {% include 'components/avatar-mini.twig' %}
+        </div>
+        <a href="{{ base_url }}profile" class="settings-profile-meta settings-profile-link">
+            <span class="settings-label">{{ username }}</span>
+            {% if stats is defined %}
+                <small class="settings-sublabel">Niveau {{ stats.level }} &bull; {{ stats.rank }}</small>
+            {% endif %}
+        </a>
+        <a href="{{ base_url }}profile" aria-label="Voir mon profil">
+            <svg class="settings-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"/>
+            </svg>
+        </a>
+    </div>
+
+    {# Mon compte #}
+    <section class="settings-group">
+        <h2>Mon compte</h2>
+
+        <div class="settings-card">
+            {# Informations personnelles (panneau dépliable) #}
+            <button type="button" class="settings-row settings-row--btn" data-toggle="panel-account">
+                <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span class="settings-label">Informations personnelles</span>
+                <svg class="settings-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </button>
+            <div class="settings-drawer" id="panel-account">
+                <div class="settings-info-line"><span>Pseudo</span><strong>{{ username }}</strong></div>
+                <div class="settings-info-line"><span>E-mail</span><strong>{{ user_email|default('etudiant@talweg.local') }}</strong></div>
+                {% if stats is defined %}
+                    <div class="settings-info-line"><span>Progression</span><strong>{{ stats.total_xp }} XP ({{ stats.finished_count }} livre(s) terminé(s))</strong></div>
+                {% endif %}
+                <a href="{{ base_url }}avatar" class="settings-mini-btn">Modifier mon héros</a>
+            </div>
+
+            {# Notifications (switch sauvegardé) #}
+            <div class="settings-row">
+                <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10.268 21a2 2 0 0 0 3.464 0"/>
+                    <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>
+                </svg>
+                <span class="settings-label">Notifications</span>
+                <label class="toggle-switch" aria-label="Activer les notifications">
+                    <input type="checkbox" id="setting-notif">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    {# Apparence #}
+    <section class="settings-group">
+        <h2>Apparence</h2>
+
+        <div class="settings-card">
+            {# Taille de la police #}
+            <button type="button" class="settings-row settings-row--btn" data-toggle="panel-font">
+                <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6h16M4 12h8m-8 6h16"/>
+                </svg>
+                <span class="settings-label">Taille de la police</span>
+                <span class="settings-value" id="font-size-label">Normale</span>
+                <svg class="settings-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </button>
+            <div class="settings-drawer" id="panel-font">
+                <div class="settings-pills">
+                    <button type="button" class="settings-pill" data-fontsize="14" data-label="Petite">Petite</button>
+                    <button type="button" class="settings-pill active" data-fontsize="16" data-label="Normale">Normale</button>
+                    <button type="button" class="settings-pill" data-fontsize="19" data-label="Grande">Grande</button>
+                    <button type="button" class="settings-pill" data-fontsize="22" data-label="Très grande">XL</button>
+                </div>
+            </div>
+
+            {# Thème Clair / Sombre (synchronisé avec le header) #}
+            <div class="settings-row">
+                <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07 4.24-.71-.71M6.34 6.34l-.71-.71m12.02 12.02-.71-.71M6.34 17.66l-.71-.71M12 5a7 7 0 0 0 0 14a7 7 0 0 0 0-14Z"/>
+                </svg>
+                <span class="settings-label">Thème clair</span>
+                <label class="toggle-switch" aria-label="Activer le thème clair">
+                    <input type="checkbox" id="setting-theme">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    {# Lecture #}
+    <section class="settings-group">
+        <h2>Lecture</h2>
+
+        <div class="settings-card">
+            {# Préférences de lecture #}
+            <button type="button" class="settings-row settings-row--btn" data-toggle="panel-reading">
+                <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span class="settings-label">Préférences de lecture</span>
+                <svg class="settings-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </button>
+            <div class="settings-drawer" id="panel-reading">
+                <div class="settings-info-line">
+                    <span>Fond immersif (couverture)</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="setting-ambient" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="settings-info-line">
+                    <span>Sauvegarde auto de la progression</span>
+                    <strong>Activée</strong>
+                </div>
+            </div>
+
+            {# Téléchargements #}
+            <button type="button" class="settings-row settings-row--btn" data-toggle="panel-downloads">
+                <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 8a1 1 0 0 1 1 1v2a1 1 0 0 0 1 1h3.293a.707.707 0 0 1 .5 1.207l-6.939 6.939a1.207 1.207 0 0 1-1.708 0l-6.94-6.94a.707.707 0 0 1 .5-1.206H8a1 1 0 0 0 1-1V9a1 1 0 0 1 1-1z"/>
+                    <path d="M9 4h6"/>
+                </svg>
+                <span class="settings-label">Téléchargements</span>
+                <span class="settings-value">{{ books_count|default(0) }} livre(s)</span>
+                <svg class="settings-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </button>
+            <div class="settings-drawer" id="panel-downloads">
+                <p class="settings-help-text">
+                    Tes histoires enregistrées dans ta bibliothèque ({{ books_count|default(0) }}) sont disponibles instantanément depuis l'onglet Bibliothèque.
+                </p>
+                <a href="{{ base_url }}bookshop" class="settings-mini-btn">Gérer mes livres</a>
+            </div>
+
+            {# Espace de stockage #}
+            <button type="button" class="settings-row settings-row--btn" data-toggle="panel-storage">
+                <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/>
+                    <path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/>
+                </svg>
+                <span class="settings-label">Espace de stockage</span>
+                <span class="settings-value" id="storage-size-label">Calcul...</span>
+                <svg class="settings-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </button>
+            <div class="settings-drawer" id="panel-storage">
+                <p class="settings-help-text">Préférences locales (thème, taille de police, options de lecture).</p>
+                <button type="button" class="settings-mini-btn settings-mini-btn--danger" id="btn-clear-cache">
+                    Réinitialiser les préférences locales
+                </button>
+            </div>
+        </div>
+    </section>
+
+    {# Autres #}
+    <section class="settings-group">
+        <h2>Autres</h2>
+
+        <div class="settings-card">
+            {# Aide #}
+            <button type="button" class="settings-row settings-row--btn" data-toggle="panel-help">
+                <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+                    <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5"/>
+                    <path d="M12 17h.01"/>
+                </svg>
+                <span class="settings-label">Aide</span>
+                <svg class="settings-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </button>
+            <div class="settings-drawer" id="panel-help">
+                <p class="settings-help-text">
+                    <strong>Comment jouer ?</strong> Lis chaque chapitre et choisis une action en bas de page. Tes choix influencent la fin de l'aventure et te font gagner de l'XP ainsi que des badges.
+                </p>
+            </div>
+
+            {# Conditions d'utilisation #}
+            <button type="button" class="settings-row settings-row--btn" data-toggle="panel-terms">
+                <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/>
+                    <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/>
+                </svg>
+                <span class="settings-label">Conditions d'utilisation</span>
+                <svg class="settings-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </button>
+            <div class="settings-drawer" id="panel-terms">
+                <p class="settings-help-text">
+                    Talweg Reader est une application pédagogique de lecture interactive. Les œuvres proposées sont diffusées sous licence Creative Commons (CC-BY-NC-ND).
+                </p>
+            </div>
+
+            {# Déconnexion #}
+            <a class="settings-row settings-row--danger" href="{{ base_url }}logout">
+                <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 12h10"/><path d="m17 16 4-4-4-4"/>
+                    <path d="M21 6.33V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-1.33"/>
+                </svg>
+                <span class="settings-label">Se déconnecter</span>
+                <svg class="settings-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+</div>
+
+<script nonce="{{ csp_nonce }}">
+(function () {
+    // 1. Accordéon des panneaux dépliables
+    document.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const panel = document.getElementById(btn.dataset.toggle);
+            if (!panel) return;
+            const isOpen = panel.classList.toggle('is-open');
+            btn.classList.toggle('is-open', isOpen);
+        });
+    });
+
+    // 2. Synchronisation du thème avec le switch du header
+    const settingTheme = document.getElementById('setting-theme');
+    const headerTheme  = document.getElementById('theme-switch');
+    if (settingTheme) {
+        settingTheme.checked = (localStorage.getItem('talweg_theme') === 'light');
+        settingTheme.addEventListener('change', () => {
+            const isLight = settingTheme.checked;
+            document.documentElement.classList.toggle('theme-light', isLight);
+            localStorage.setItem('talweg_theme', isLight ? 'light' : 'dark');
+            if (headerTheme) headerTheme.checked = isLight;
+        });
+    }
+
+    // 3. Notifications
+    const settingNotif = document.getElementById('setting-notif');
+    if (settingNotif) {
+        settingNotif.checked = (localStorage.getItem('talweg_notifications') !== 'off');
+        settingNotif.addEventListener('change', () => {
+            localStorage.setItem('talweg_notifications', settingNotif.checked ? 'on' : 'off');
+        });
+    }
+
+    // 4. Taille de la police
+    const fontLabel = document.getElementById('font-size-label');
+    const savedSize = localStorage.getItem('talweg_font_size') || '16';
+    document.querySelectorAll('[data-fontsize]').forEach(pill => {
+        if (pill.dataset.fontsize === savedSize) {
+            document.querySelectorAll('[data-fontsize]').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            if (fontLabel) fontLabel.textContent = pill.dataset.label;
+        }
+        pill.addEventListener('click', () => {
+            document.querySelectorAll('[data-fontsize]').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            localStorage.setItem('talweg_font_size', pill.dataset.fontsize);
+            if (fontLabel) fontLabel.textContent = pill.dataset.label;
+        });
+    });
+
+    // 5. Fond immersif en lecture
+    const settingAmbient = document.getElementById('setting-ambient');
+    if (settingAmbient) {
+        settingAmbient.checked = (localStorage.getItem('talweg_ambient_bg') !== 'off');
+        settingAmbient.addEventListener('change', () => {
+            localStorage.setItem('talweg_ambient_bg', settingAmbient.checked ? 'on' : 'off');
+        });
+    }
+
+    // 6. Calcul & réinitialisation du stockage local
+    const storageLabel = document.getElementById('storage-size-label');
+    function updateStorageSize() {
+        let bytes = 0;
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i) || '';
+            bytes += k.length + (localStorage.getItem(k) || '').length;
+        }
+        if (storageLabel) storageLabel.textContent = Math.max(1, Math.round(bytes / 1024)) + ' Ko';
+    }
+    updateStorageSize();
+
+    document.getElementById('btn-clear-cache')?.addEventListener('click', () => {
+        localStorage.removeItem('talweg_theme');
+        localStorage.removeItem('talweg_font_size');
+        localStorage.removeItem('talweg_notifications');
+        localStorage.removeItem('talweg_ambient_bg');
+        document.documentElement.classList.remove('theme-light');
+        if (settingTheme) settingTheme.checked = false;
+        if (headerTheme) headerTheme.checked = false;
+        updateStorageSize();
+    });
+})();
+</script>
+{% endblock %}

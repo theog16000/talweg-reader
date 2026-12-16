@@ -1,57 +1,85 @@
 /* ==========================================================
-   VARIABLES : palette de couleurs globale
+   1. VARIABLES & BASE
    ========================================================== */
 :root {
-    --bg: #45443C;       /* Fond de la page */
-    --panel: #1a2332;    /* Fond des cartes / panneaux */
-    --text: #e7ecf3;     /* Couleur du texte principal */
-    --muted: #8b9bb4;    /* Texte secondaire, atténué */
-    --accent: #3d8bfd;   /* Couleur d'accent (liens) */
-    --border: #2a3548;   /* Couleur des bordures */
+    --bg: #3d3a35;
+    --panel: #1a2332;
+    --text: #ffffff;
+    --muted: #8b9bb4;
+    --accent: #3d8bfd;
+    --border: #2a3548;
+    --red: #d92b2b;
     --md-ref-typeface-brand: "Inter", system-ui, sans-serif;
     --md-ref-typeface-plain: "Inter", system-ui, sans-serif;
 }
 
-/* Corps de la page  */
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
 body {
     margin: 0;
-    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    background: var(--bg);
+    padding: 0 0 100px 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
     color: var(--text);
     line-height: 1.5;
     min-height: 100vh;
 }
 
+main {
+    max-width: 720px;
+    margin: 2rem auto;
+    padding: 0 1.5rem calc(100px + env(safe-area-inset-bottom, 0px));
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+code {
+    background: #0b1018;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
 /* ==========================================================
-   HEADER
+   2. HEADER & NAVIGATION
    ========================================================== */
-
-
 header {
-
     padding: 1rem 1.5rem;
     display: flex;
     align-items: center;
 }
 
-
-header .brand { font-weight: 700; letter-spacing: 0.02em; }
-
+header .brand {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
 
 .header-left {
     display: flex;
     flex-direction: row;
     align-items: baseline;
     justify-content: flex-start;
-    gap: 0.4rem;               
+    gap: 0.4rem;
 }
-
 
 .header-left p,
 .header-left span {
     margin: 0;
 }
-
 
 .header-right {
     margin-left: auto;
@@ -73,43 +101,6 @@ header .brand { font-weight: 700; letter-spacing: 0.02em; }
     text-decoration: none;
 }
 
-/* ==========================================================
-   NAVBAR
-   ========================================================== */
-
-.bottom-nav {
-    position: fixed;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80%;
-    height: 50px;
-
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-
-    background-color: #686060;
-    border-radius: 15px;
-    z-index: 100;               /* ← ajouté : reste au-dessus du contenu */
-}
-
-.bottom-nav a {
-    flex: 1;
-    color:white;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    text-decoration: none;
-}
-
-/* ==========================================================
-   AVATAR / PROFIL
-   ========================================================== */
-
-
 .avatar {
     width: 36px;
     height: 36px;
@@ -118,140 +109,254 @@ header .brand { font-weight: 700; letter-spacing: 0.02em; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: white;
+    background-color: #ffffff;
     color: var(--muted);
     flex-shrink: 0;
 }
 
-
-.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-
-.avatar svg { width: 70%; height: 70%; }
-
-
-/* ==========================================================
-   CONTENU PRINCIPAL
-   ========================================================== */
-
-
-main { max-width: 720px; margin: 2rem auto;  padding: 0 1.5rem calc(100px + env(safe-area-inset-bottom, 0px));}
-
-
-.card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.5rem;
-    margin-bottom: 1rem;
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
+.avatar svg {
+    width: 70%;
+    height: 70%;
+}
 
-.muted { color: var(--muted); font-size: 0.9rem; }
+/* Barre de navigation flottante en bas */
+.bottom-nav,
+footer nav {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 36px);
+    max-width: 440px;
+    height: 50px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #635f59;
+    border-radius: 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    z-index: 100;
+}
 
+.bottom-nav a,
+footer nav a {
+    flex: 1;
+    height: 100%;
+    color: #ffffff;
+    font-size: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
 
-/* ==========================================================
-   LISTE DE POSTS
-   ========================================================== */
-
-
-ul.posts { list-style: none; padding: 0; margin: 0; }
-
-ul.posts li { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
-
-
-ul.posts li:last-child { border-bottom: none; }
-
-
-/* ==========================================================
-   CODE
-   ========================================================== */
-
-
-code {
-    background: #0b1018;
-    padding: 0.15rem 0.4rem;
-    border-radius: 4px;
-    font-size: 0.9em;
+.bottom-nav a.active,
+footer nav a.active {
+    color: #ff2a1a;
 }
 
 /* ==========================================================
-   Acceuil / Page d'accueil
+   3. PAGE D'ACCUEIL
    ========================================================== */
+.home-container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 18px;
+}
 
-   main > h1 {
+.page-title,
+main > h1 {
+    font-size: 1.35rem;
     font-weight: 700;
-    font-size: 1.5rem;
     text-align: center;
-    font-family: "Inter ", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-   }
+    margin: 10px 0 20px 0;
+    color: #ffffff;
+}
 
-
-.recherche {
+.recherche,
+.search-bar,
+form[role="search"],
+.search-container {
     display: flex;
     align-items: center;
-    margin: 0 auto;
     gap: 8px;
-    background-color: #D9D9D9;
-    border-radius: 15px;
-    height: 40px;
+    background-color: #dcdad7;
+    border-radius: 25px;
+    height: 44px;
+    padding: 0 16px;
+    margin: 0 auto 22px auto;
     box-sizing: border-box;
-    padding-right: 12px;   
-    overflow: hidden;      
+    color: #2b2926;
+    overflow: hidden;
 }
 
-.recherche input {
+.recherche input,
+.search-bar input,
+.search-container input {
     flex: 1;
+    min-width: 0;
     border: none;
     outline: none;
-    background-color: transparent;   
+    background: transparent;
     font: inherit;
-    color: black;
-    min-width: 0;
+    font-size: 0.95rem;
+    color: #2b2926;
+    margin: 0 8px;
 }
 
 .recherche > span {
-    color:black;
-    font-family: "Inter ", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    font-weight:400;
+    color: #2b2926;
+    font-weight: 400;
     font-size: 0.95rem;
 }
 
-.recherche > svg{
-    margin-left: 10px;
+/* Carte "Reprendre la lecture" */
+.reprise-lecture {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+    background-color: #55514b;
+    border: 2px solid #e6e4e0;
+    border-radius: 20px;
+    padding: 14px;
+    margin-bottom: 28px;
 }
 
+.reprise-cover img {
+    width: 105px;
+    height: 158px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
 
-.plaisir-section {
+.reprise-lecture .livre-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.reprise-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+    color: #e0ddd8;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.reprise-lecture h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+}
+
+.reprise-lecture h4 {
+    font-size: 0.78rem;
+    font-weight: 400;
+    margin: 2px 0 10px 0;
+    color: #d0cdc7;
+}
+
+.progression-wrapper {
+    margin-bottom: 12px;
+}
+
+.progression-texte {
+    display: block;
+    font-size: 0.68rem;
+    color: #d0cdc7;
+    margin-bottom: 5px;
+}
+
+.progression-container {
+    width: 100%;
+    height: 6px;
+    background-color: #ffffff;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progression-bar {
+    height: 100%;
+    background-color: var(--red);
+    border-radius: 99px;
+}
+
+.btn-reprendre {
+    display: block;
+    width: 100%;
+    background-color: var(--red);
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 0;
+    border-radius: 25px;
+    transition: background-color 0.2s;
+}
+
+.btn-reprendre:hover {
+    background-color: #b82222;
+}
+
+.section-header,
+.plaisir-section,
+.last-section {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    flex-direction: row;
+    align-items: baseline;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin: 22px 0 12px 0;
 }
 
-.plaisir{
+.section-header h2,
+.plaisir,
+.last {
+    font-size: 1.15rem;
     font-weight: 700;
-    font-size: 1.25rem;
-    font-family: "Inter ", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    margin: 0;
+    color: #ffffff;
 }
 
 .cta {
-    text-decoration: none;
-    color: white;
-    opacity: 0.9;
+    font-size: 0.85rem;
     font-weight: 500;
-    font-family: "Inter ", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: #d0cdc7;
+    text-decoration: none;
 }
 
-.collection {
+/* Carrousel horizontal des livres */
+ul.collection {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
+    gap: 14px;
     list-style: none;
-    margin: 0;
     padding: 0;
+    margin: 0 0 16px 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+ul.collection::-webkit-scrollbar {
+    display: none;
+}
+
+ul.collection li {
+    flex: 0 0 128px;
+    scroll-snap-align: start;
 }
 
 .livre {
@@ -259,37 +364,38 @@ code {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 0.5rem;
-    width: 120px;         
-    border-radius: 5px;
-}
-
-
-
-ul >livre-details {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0.25rem;
+    width: 128px;
 }
 
 .livre-image img {
-    width: 100px;
-    height: 150px;
+    width: 128px;
+    height: 192px;
     object-fit: cover;
-    border-radius: 5px;
+    border-radius: 14px;
+    display: block;
 }
 
-.livre-details h3 {
+.livre .livre-details {
+    width: 100%;
+    text-align: center;
+    margin-top: 8px;
+}
+
+.livre .livre-details h3 {
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin: 0 0 2px 0;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.livre .livre-details h4 {
+    font-size: 0.72rem;
+    font-weight: 400;
     margin: 0;
-    font-size: 0.7rem;
-}
-
-.livre-details h4{
-    margin:0;
-    font-size:0.5rem;
-    font-weight:300
+    color: #c7c3bd;
 }
 
 .livre-details p {
@@ -298,26 +404,10 @@ ul >livre-details {
     opacity: 0.8;
 }
 
-.last-section {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-direction: row;
-    gap: 1rem;
-    margin-bottom: 1rem;
-}
-
-.last{
-    font-weight: 700;
-    font-size: 1.25rem;
-    font-family: "Inter ", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-}
-
 /* ==========================================================
-  Page de résumé
+   4. PAGE DE RÉSUMÉ
    ========================================================== */
-
-  .resume-container {
+.resume-container {
     display: flex;
     flex-direction: column;
 }
@@ -344,8 +434,7 @@ ul >livre-details {
 }
 
 .resume-title {
-    margin: 0.75rem 0 0;      
-    font-family: "Inter", system-ui, sans-serif;
+    margin: 0.75rem 0 0;
     font-size: 1.5rem;
     font-weight: 800;
     line-height: 1.2;
@@ -353,62 +442,56 @@ ul >livre-details {
 
 .resume-authors {
     margin: 0.2rem 0 0;
-    font-family: "Inter", system-ui, sans-serif;
     font-size: 0.95rem;
     font-weight: 500;
 }
 
 .resume-details span p {
     margin: 1rem 0 0;
-    font-family: "Inter", system-ui, sans-serif;
     font-size: 0.9rem;
     font-weight: 400;
     line-height: 1.4;
 }
 
-.read-button {
-    display: inline-block;
-    margin-top: 1rem;
-    background-color: #D42E2E;
-    color: white;
-    border: none;
-    font-weight: 800;
-    text-decoration: none;
-    text-align: center;
-    align-items: center;
-}
-
 .resume-actions {
     display: flex;
+    justify-content: center;
     gap: 0.75rem;
     margin-top: 1rem;
-      justify-content: center;
 }
 
 .read-button,
 .save-button {
-    display: inline-flex;          /* ← ajouté */
-    align-items: center;           /* ← ajouté : centre verticalement */
-    justify-content: center;       /* ← ajouté : centre horizontalement */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 150px;
     height: 40px;
-    margin-top: 0;
+    border: none;
     border-radius: 15px;
-    font-family: "Inter", system-ui, sans-serif;
+    text-decoration: none;
+}
+
+.read-button {
+    background-color: #D42E2E;
+    color: #ffffff;
+    font-weight: 800;
 }
 
 .save-button {
     background-color: #686060;
-    color: white;
-    border: none;
+    color: #ffffff;
     font-weight: 400;
     cursor: pointer;
 }
 
-/* Bouton retour à la bibliothèque */
+.save-button.is-saved {
+    background-color: #19d41e;
+    font-weight: 700;
+}
 
 .back-button {
-    align-self: flex-start;      /* à gauche, car .resume-container est en colonne */
+    align-self: flex-start;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -417,7 +500,7 @@ ul >livre-details {
     margin-bottom: 0.5rem;
     border-radius: 50%;
     background-color: #686060;
-    color: white;
+    color: #ffffff;
     text-decoration: none;
 }
 
@@ -425,62 +508,44 @@ ul >livre-details {
     background-color: #7a7272;
 }
 
-/* Page de lecture  */
-
+/* ==========================================================
+   5. PAGE DE LECTURE
+   ========================================================== */
 .submit {
-  text-align: left;
     display: flex;
     align-items: center;
+    text-align: left;
     width: 100%;
-    height:50px;
+    height: 50px;
     padding-left: 2rem;
     margin-top: 1rem;
     border-radius: 15px;
     background-color: #D42E2E;
-    color: white;
+    color: #ffffff;
     border: none;
     font-weight: 800;
-    font-family: "Inter", system-ui, sans-serif;
 }
 
 .reader-text {
-    font-family: "Inter", system-ui, sans-serif;
     font-weight: 400;
 }
 
-
-/* en attendant (à modifier) : */
 .font-control {
     position: fixed;
-    bottom: 10px;                 /* même place que la navbar */
+    bottom: 16px;
     left: 50%;
     transform: translateX(-50%);
-    width: 80%;                   /* même largeur */
-    height: 50px;                 /* même hauteur */
-    box-sizing: border-box;
-    z-index: 1000;
-
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0 1rem;
-
-    background-color: #686060;   /* même couleur */
-    border-radius: 15px;
-}
-.font-control {
-    position:fixed;
-    z-index: 1000;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80%;
+    width: calc(100% - 36px);
+    max-width: 440px;
     height: 50px;
+    padding: 0 1rem;
     box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    margin-bottom: 1rem;
+    background-color: #686060;
+    border-radius: 15px;
+    z-index: 1000;
 }
 
 .font-control input[type="range"] {
@@ -490,3 +555,1629 @@ ul >livre-details {
 
 .font-control-small { font-size: 0.8rem; }
 .font-control-large { font-size: 1.4rem; }
+
+/* ==========================================================
+   6. COLLECTIONS & BADGES
+   ========================================================== */
+.collect-buttons {
+    display: flex;
+    width: 100%;
+    margin-bottom: 1rem;
+    background-color: #695151;
+    border-radius: 30px;
+}
+
+.collect-buttons button {
+    flex: 1;
+    height: 40px;
+    border: none;
+    border-radius: 30px;
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.collect-buttons button.active {
+    background-color: #D42E2E;
+    color: #ffffff;
+}
+
+.collect-title {
+    text-align: left;
+}
+
+.badge-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 600px;
+    padding: 0 16px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.badge {
+    background-color: var(--badge-bg, #3a3a3a);
+    border: 5px solid var(--badge-border, #555555);
+    border-radius: 26px;
+    height: 150px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 16px 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.badge--locked {
+    background-color: #2f2f37;
+    border-color: #4b4b57;
+}
+
+.badge-visual {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.badge-visual img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    transform: scale(1.15);
+}
+
+.badge--complete .badge-visual {
+    filter: drop-shadow(0 0 8px gold);
+}
+
+.badge-level {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.badge-level--bronze { background: #b0703a; }
+.badge-level--argent { background: #8e9aa6; }
+.badge-level--or     { background: #d4a017; }
+
+.badge-progress {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.badge-progress small {
+    font-size: 0.8rem;
+    line-height: 1;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #ebe8d8;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background-color: #f8746c;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+/* ==========================================================
+   7. LIBRAIRIE & FILTRES
+   ========================================================== */
+.library-container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 18px;
+}
+
+.library-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.library-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+}
+
+.library-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+    background-color: #635f59;
+    border-radius: 34px;
+    transition: background-color 0.25s;
+}
+
+.toggle-slider::before {
+    content: "";
+    position: absolute;
+    height: 24px;
+    width: 24px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.25s;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background-color: #19d41e;
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(22px);
+}
+
+.profile-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #dcdad7;
+    overflow: hidden;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.profile-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Onglets de filtres par genre */
+.genre-tabs {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    padding: 4px 2px 12px 2px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+}
+
+.genre-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.genre-tab {
+    background: none;
+    border: none;
+    padding: 0 0 6px 0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    white-space: nowrap;
+    cursor: pointer;
+    position: relative;
+}
+
+.genre-tab.active {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.genre-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background-color: #dcdad7;
+    border-radius: 99px;
+}
+
+/* Badges de genres */
+.book-genres,
+.resume-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.resume-genres {
+    justify-content: center;
+}
+
+.book-genre-badge,
+.resume-genre {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #e6e4e0;
+    border-radius: 99px;
+}
+
+.books {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 10px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.books .book {
+    display: flex;
+    gap: 16px;
+    padding: 14px;
+    background-color: #695151;
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+.books .book-cover img {
+    display: block;
+    width: 110px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.books .book-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.books .book h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.books .book h4 {
+    margin: 2px 0 0;
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: #ffffff;
+    opacity: 0.85;
+}
+
+.books .book-actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.books .book-state {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #b5aaa8;
+    color: #6b6b6b;
+}
+
+.books .book-state.saved {
+    background-color: #19e61a;
+    color: #ffffff;
+}
+
+.books .book-state svg {
+    width: 22px;
+    height: 22px;
+}
+
+.books .book-more {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.books .book-more svg {
+    width: 24px;
+    height: 24px;
+}
+
+.books .book-date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 0;
+    font-size: 0.7rem;
+    color: #ffffff;
+}
+
+.books .book-date svg {
+    width: 16px;
+    height: 16px;
+    color: #d02020;
+}
+
+/* ==========================================================
+   8. RÉGLAGES
+   ========================================================== */
+.settings {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+.settings h1 {
+    margin: 0;
+}
+
+.settings-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.settings-group h2 {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.settings-card {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.settings-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.settings-row + .settings-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+.settings-row--profile {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-radius: 15px;
+}
+
+.settings-label {
+    flex: 1;
+    font-size: 1rem;
+}
+
+.settings-icon,
+.settings-arrow {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.settings-arrow {
+    opacity: 0.8;
+}
+
+.settings-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* ==========================================================
+   9. PAGE PROFIL
+   ========================================================== */
+.profile-container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 8px 4px 24px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background-color: #635f59;
+    border-radius: 22px;
+    padding: 16px 18px;
+}
+
+.profile-avatar {
+    position: relative;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background-color: #dcdad7;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+    color: #ffffff;
+    text-align: left;
+}
+
+.profile-xp-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.profile-level {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.profile-xp-count {
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: #e6e4e0;
+}
+
+.profile-xp-bar {
+    width: 100%;
+    height: 11px;
+    background-color: #ebe8d8;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.profile-xp-fill {
+    height: 100%;
+    background-color: #f8746c;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.profile-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.profile-section-header--inline {
+    justify-content: flex-start;
+    gap: 14px;
+}
+
+.profile-section-header h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+}
+
+/* Badges débloqués */
+.profile-badges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.profile-badge-slot {
+    aspect-ratio: 1 / 1;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.profile-badge-slot.unlocked {
+    background-color: #635f59;
+}
+
+.profile-badge-slot.unlocked img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.profile-badge-slot.locked {
+    background-color: #2f2c27;
+}
+
+.profile-badge-slot.locked span {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #b5b0a8;
+    line-height: 1;
+}
+
+/* Pilules de filtres */
+.profile-pills {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.profile-pills::-webkit-scrollbar {
+    display: none;
+}
+
+.profile-pills--equal .profile-pill {
+    flex: 1;
+}
+
+.profile-pill {
+    flex: 0 0 auto;
+    min-width: 130px;
+    height: 36px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 999px;
+    background-color: #635f59;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.profile-pill.active {
+    background-color: #f8746c;
+    color: #ffffff;
+}
+
+/* Grilles Équipement & Boutique */
+.profile-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.profile-slot-form,
+.profile-slot-wrapper {
+    width: 100%;
+}
+
+.profile-item-slot {
+    aspect-ratio: 1 / 1;
+    background-color: #635f59;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.profile-item-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+button.profile-item-slot {
+    width: 100%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    position: relative;
+    font-family: inherit;
+    transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+button.profile-item-slot:hover {
+    transform: translateY(-2px);
+}
+
+.profile-item-slot.is-equipped {
+    border-color: #f8746c;
+    background-color: #706760;
+}
+
+.profile-item-slot--buyable {
+    border-color: #19d41e;
+}
+
+.profile-item-slot--locked img {
+    opacity: 0.35;
+    filter: grayscale(100%);
+}
+
+.slot-badge {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    background-color: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.slot-badge--active { background-color: #f8746c; }
+.slot-badge--buy    { background-color: #19d41e; color: #111111; }
+.slot-badge--lock   { background-color: #2f2c27; color: #b5b0a8; }
+
+/* ==========================================================
+10. STUDIO AVATAR & CALQUES (GRAND & MINI IDENTIQUES)
+   ========================================================== */
+.avatar-studio,
+.avatar-editor {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 8px 16px 110px;
+}
+
+.avatar-studio-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.avatar-studio-header h1 {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.avatar-stage {
+    background: radial-gradient(circle at center, #6e685f 0%, #4b4741 100%);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-radius: 26px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.25);
+}
+
+.avatar-preview {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    margin: 0 auto;
+    background-color: #2f2f37;
+    border-radius: 26px;
+    overflow: hidden;
+}
+
+.avatar-stage .avatar-preview {
+    background: transparent;
+}
+
+.avatar-mini {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.avatar-stage-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: translateY(10%);
+}
+
+.avatar-stage-inner img,
+.avatar-mini img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.layer-base      { z-index: 1; transform: none; }
+.layer-hair      { z-index: 2; }
+.layer-accessory { z-index: 3; }
+.is-hidden       { display: none !important; }
+
+.layer-hair.hair-1 { transform: translateY(-2%); }
+.layer-hair.hair-2 { transform: translateY(-5%); }
+.layer-hair.hair-3 { transform: translateY(-9%); }
+
+
+.studio-tabs {
+    display: flex;
+    gap: 10px;
+    background-color: #55514b;
+    padding: 5px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+
+.studio-tab {
+    flex: 1;
+    height: 36px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.studio-tab.active {
+    background-color: #f8746c;
+    color: #ffffff;
+}
+
+.studio-pane { display: none; }
+.studio-pane.active { display: block; }
+
+.item-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.item-btn {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background-color: #55514b;
+    border: 3px solid transparent;
+    border-radius: 16px;
+    padding: 6px;
+    cursor: pointer;
+    color: #ffffff;
+}
+
+.item-btn.active {
+    border-color: #f8746c;
+    background-color: #6d665d;
+}
+
+.item-btn.is-locked {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.item-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.item-lock-tag {
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2f2c27;
+    color: #dcdad7;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+}
+
+.item-none-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #dcdad7;
+}
+
+.studio-save-btn {
+    width: 100%;
+    height: 46px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 999px;
+    background-color: #d92b2b;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ==========================================================
+11. LISTE DE POSTS
+   ========================================================== */
+ul.posts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+ul.posts li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+ul.posts li:last-child {
+    border-bottom: none;
+}
+
+/* ==========================================================
+12. FOND IMMERSIF COUVERTURE (PAGE RÉSUMÉ & PAGE LECTURE)
+   ========================================================== */
+.book-ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1; /* Passe derrière tout le contenu, y compris le bouton retour */
+    pointer-events: none;
+    overflow: hidden;
+    background-color: #241a18;
+}
+
+.book-ambient-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0.24;
+    transform: scale(1.04);
+    filter: saturate(1.15);
+}
+
+.book-ambient-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(35, 22, 20, 0.25) 0%,
+        rgba(28, 22, 20, 0.55) 55%,
+        rgba(24, 20, 18, 0.85) 100%
+    );
+}
+
+/* Variante plus douce pour la page de lecture */
+.book-ambient-bg--reader img {
+    opacity: 0.14;
+}
+
+.book-ambient-bg--reader::after {
+    background: linear-gradient(
+        180deg,
+        rgba(35, 22, 20, 0.45) 0%,
+        rgba(28, 22, 20, 0.72) 55%,
+        rgba(24, 20, 18, 0.92) 100%
+    );
+}
+
+/* Tout le contenu reste bien au premier plan et cliquable */
+header,
+main,
+.resume-container,
+.reader-text,
+.submit,
+.back-button {
+    position: relative;
+    z-index: 2;
+}
+
+.font-control {
+    position: fixed;
+    z-index: 1000;
+}
+
+/* ==========================================================
+   11. LISTE DE POSTS
+   ========================================================== */
+ul.posts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+ul.posts li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+ul.posts li:last-child {
+    border-bottom: none;
+}
+
+
+
+
+/* ==========================================================
+   FOND IMMERSIF COUVERTURE (PAGE RÉSUMÉ & PAGE LECTURE)
+   ========================================================== */
+.book-ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background-color: #241a18;
+}
+
+.book-ambient-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0.24;
+    transform: scale(1.04); /* Évite tout bord blanc sur les côtés */
+    filter: saturate(1.15);
+}
+
+/* Voile dégradé pour garantir un contraste parfait du texte blanc */
+.book-ambient-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(35, 22, 20, 0.25) 0%,
+        rgba(28, 22, 20, 0.55) 55%,
+        rgba(24, 20, 18, 0.85) 100%
+    );
+}
+
+/* S'assure que tout le contenu (header, texte, boutons) passe au-dessus du fond */
+header,
+main,
+.resume-container,
+.reader-text,
+.submit,
+.font-control {
+    position: relative;
+    z-index: 1;
+}
+
+/* Remet position: fixed pour la barre de police en lecture */
+.font-control {
+    position: fixed;
+    z-index: 1000;
+}
+
+/* Variante plus douce pour la page de lecture */
+.book-ambient-bg--reader img {
+    opacity: 0.14;
+}
+
+.book-ambient-bg--reader::after {
+    background: linear-gradient(
+        180deg,
+        rgba(35, 22, 20, 0.45) 0%,
+        rgba(28, 22, 20, 0.72) 55%,
+        rgba(24, 20, 18, 0.92) 100%
+    );
+}
+
+md-switch {
+    --md-switch-selected-track-color: #19d41e;
+    --md-switch-selected-hover-track-color: #19d41e;
+    --md-switch-selected-pressed-track-color: #19d41e;
+}
+
+/* ==========================================================
+13. CONTROLES HEADER & THÈME CLAIR (SWITCH ALLUMÉ)
+   ========================================================== */
+.header-avatar-circle {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #dcdad7;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* --- Palette Thème Clair (activée quand #theme-toggle est coché) --- */
+html.theme-light {
+    --bg: #f4f1ea;
+    --panel: #ffffff;
+    --text: #1f1d1a;
+    --muted: #6b665f;
+    --border: #ddd7cc;
+}
+
+html.theme-light body {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+html.theme-light .username,
+html.theme-light .page-title,
+html.theme-light main > h1,
+html.theme-light .section-header h2,
+html.theme-light .plaisir,
+html.theme-light .last,
+html.theme-light .livre .livre-details h3,
+html.theme-light .resume-title,
+html.theme-light .resume-authors,
+html.theme-light .library-header h1,
+html.theme-light .profile-section-header h2,
+html.theme-light .avatar-studio-header h1,
+html.theme-light .settings h1 {
+    color: #1f1d1a;
+}
+
+html.theme-light .cta,
+html.theme-light .livre .livre-details h4,
+html.theme-light .settings-group h2 {
+    color: #5c5750;
+}
+
+/* Cartes, barres et conteneurs en mode clair */
+html.theme-light .reprise-lecture,
+html.theme-light .books .book,
+html.theme-light .profile-card,
+html.theme-light .profile-badge-slot.unlocked,
+html.theme-light .profile-item-slot,
+html.theme-light .settings-card,
+html.theme-light .settings-row--profile,
+html.theme-light .studio-tabs,
+html.theme-light .item-btn {
+    background-color: #ffffff;
+    border-color: #e2dcd0;
+    color: #1f1d1a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+html.theme-light .reprise-lecture h3,
+html.theme-light .books .book h3,
+html.theme-light .books .book h4,
+html.theme-light .books .book-date,
+html.theme-light .profile-name,
+html.theme-light .profile-level,
+html.theme-light .profile-xp-count,
+html.theme-light .settings-row,
+html.theme-light .badge-progress small {
+    color: #1f1d1a;
+}
+
+html.theme-light .reprise-label,
+html.theme-light .reprise-lecture h4,
+html.theme-light .progression-texte {
+    color: #5c5750;
+}
+
+html.theme-light .progression-container,
+html.theme-light .profile-xp-bar,
+html.theme-light .progress-bar {
+    background-color: #e4dfd5;
+}
+
+html.theme-light .recherche,
+html.theme-light .search-bar,
+html.theme-light .search-container {
+    background-color: #ffffff;
+    border: 1px solid #dcd5c7;
+}
+
+/* Onglets & pilules en mode clair */
+html.theme-light .genre-tab {
+    color: #6b665f;
+}
+
+html.theme-light .genre-tab.active {
+    color: #1f1d1a;
+}
+
+html.theme-light .genre-tab.active::after {
+    background-color: #d92b2b;
+}
+
+html.theme-light .book-genre-badge,
+html.theme-light .resume-genre {
+    background-color: rgba(31, 29, 26, 0.08);
+    color: #2b2926;
+}
+
+html.theme-light .profile-pill,
+html.theme-light .studio-tab {
+    background-color: #e6e1d6;
+    color: #2b2926;
+}
+
+html.theme-light .profile-pill.active,
+html.theme-light .studio-tab.active {
+    background-color: #f8746c;
+    color: #ffffff;
+}
+
+html.theme-light .profile-item-slot.is-equipped,
+html.theme-light .item-btn.active {
+    background-color: #fff3f2;
+    border-color: #f8746c;
+}
+
+/* Barre de navigation flottante & contrôle de lecture en mode clair */
+html.theme-light .bottom-nav,
+html.theme-light footer nav,
+html.theme-light .font-control {
+    background-color: #ffffff;
+    border: 1px solid #dfd8ca;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+html.theme-light .bottom-nav a,
+html.theme-light footer nav a,
+html.theme-light .font-control {
+    color: #2b2926;
+}
+
+html.theme-light .bottom-nav a.active,
+html.theme-light footer nav a.active {
+    color: #d92b2b;
+}
+
+/* Fond immersif adapté au thème clair sur Résumé et Lecture */
+html.theme-light .book-ambient-bg {
+    background-color: #f4f1ea;
+}
+
+html.theme-light .book-ambient-bg img {
+    opacity: 0.18;
+}
+
+html.theme-light .book-ambient-bg::after {
+    background: linear-gradient(
+        180deg,
+        rgba(244, 241, 234, 0.35) 0%,
+        rgba(244, 241, 234, 0.72) 55%,
+        rgba(244, 241, 234, 0.94) 100%
+    );
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 30px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+    background-color: #635f59;
+    border-radius: 34px;
+    transition: background-color 0.25s;
+}
+
+.toggle-slider::before {
+    content: "";
+    position: absolute;
+    height: 24px;
+    width: 24px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.25s;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background-color: #19d41e;
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(22px);
+}
+
+/* ==========================================================
+   CALQUES AVATAR — ALIGNEMENT UNIFIÉ (STUDIO, PROFIL, HEADER)
+   ========================================================== */
+.avatar-stage-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: translateY(10%);
+}
+
+.avatar-stage-inner img,
+.avatar-mini img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.layer-base      { z-index: 1; transform: none; }
+.layer-hair      { z-index: 2; }
+.layer-accessory { z-index: 3; }
+.is-hidden       { display: none !important; }
+
+/* --- Coiffures (dégagent les yeux et couvrent le haut du crâne) --- */
+.layer-hair.hair-1 { transform: translateY(-3%) scale(1.01); }
+.layer-hair.hair-2 { transform: translateY(-14%) scale(1.05); }
+.layer-hair.hair-3 { transform: translateY(-13%) scale(1.04); }
+
+/* --- Couvre-chefs (posés sur le sommet du crâne) --- */
+.layer-accessory.acc-casquette1,
+.layer-accessory.acc-casquette2 { transform: translate(0%, -29%) scale(0.85); }
+
+.layer-accessory.acc-chapeau1,
+.layer-accessory.acc-chapeau2,
+.layer-accessory.acc-chapeau3   { transform: translate(0%, -33%) scale(0.88); }
+
+.layer-accessory.acc-bandana    { transform: translate(0%, -22%) scale(0.88); }
+
+/* --- Visage (alignés sur les yeux, le nez et la bouche) --- */
+.layer-accessory.acc-lunette1,
+.layer-accessory.acc-lunette2   { transform: translate(0%, -10%) scale(0.96); }
+.layer-accessory.acc-lunette3   { transform: translate(-3%, -11%) scale(0.96); }
+.layer-accessory.acc-cacheoeuil { transform: translate(-1%, -10%) scale(0.96); }
+.layer-accessory.acc-monocle    { transform: translate(0%, -10%) scale(0.96); }
+.layer-accessory.acc-masque     { transform: translate(0%, 3%) scale(0.98); }
+.layer-accessory.acc-moustache  { transform: translate(0%, 1%) scale(0.95); }
+
+/* --- Main / Objet --- */
+.layer-accessory.acc-baguette   { transform: translate(4%, 2%) scale(0.95); }
+
+
+/* ==========================================================
+   CALQUES AVATAR — ALIGNEMENT CALIBRÉ (STUDIO, PROFIL, HEADER)
+   ========================================================== */
+.avatar-stage-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: translateY(10%);
+}
+
+.avatar-stage-inner img,
+.avatar-mini img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.layer-base      { z-index: 1; transform: none; }
+.layer-hair      { z-index: 2; }
+.layer-accessory { z-index: 3; }
+.is-hidden       { display: none !important; }
+
+/* --- 1. Coiffures (remontent légèrement pour dégager les yeux et couvrir le crâne) --- */
+.layer-hair.hair-1 { transform: translateY(-6%) scale(1.03); }
+.layer-hair.hair-2 { transform: translateY(-15%) scale(1.06); }
+.layer-hair.hair-3 { transform: translateY(-14%) scale(1.05); }
+
+/* --- 2. Couvre-chefs (descendus pour épouser la ligne des cheveux sans bande blanche) --- */
+.layer-accessory.acc-casquette1,
+.layer-accessory.acc-casquette2 { transform: translate(0%, -18%) scale(0.92); }
+
+.layer-accessory.acc-chapeau1,
+.layer-accessory.acc-chapeau2,
+.layer-accessory.acc-chapeau3   { transform: translate(0%, -20%) scale(0.95); }
+
+.layer-accessory.acc-bandana    { transform: translate(0%, -14%) scale(0.94); }
+
+/* --- 3. Visage (centrés sur les yeux, le nez et la bouche) --- */
+.layer-accessory.acc-lunette1,
+.layer-accessory.acc-lunette2   { transform: translate(0%, -8%) scale(0.96); }
+.layer-accessory.acc-lunette3   { transform: translate(-2%, -9%) scale(0.96); }
+.layer-accessory.acc-cacheoeuil { transform: translate(-1%, -8%) scale(0.96); }
+.layer-accessory.acc-monocle    { transform: translate(0%, -8%) scale(0.96); }
+.layer-accessory.acc-masque     { transform: translate(0%, 4%) scale(0.98); }
+.layer-accessory.acc-moustache  { transform: translate(0%, 2%) scale(0.95); }
+
+/* --- 4. Objet en main --- */
+.layer-accessory.acc-baguette   { transform: translate(4%, 2%) scale(0.95); }
+
+
+/* ==========================================================
+15. PANNEAUX INTERACTIFS DE LA PAGE RÉGLAGES
+   ========================================================== */
+.settings-avatar-circle {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #dcdad7;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.settings-profile-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.settings-sublabel {
+    font-size: 0.78rem;
+    color: #d0cdc7;
+}
+
+.settings-row--btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.settings-row--btn.is-open .settings-arrow {
+    transform: rotate(90deg);
+}
+
+.settings-arrow {
+    transition: transform 0.2s ease;
+}
+
+.settings-value {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.settings-row--danger,
+.settings-row--danger .settings-icon,
+.settings-row--danger .settings-label {
+    color: #ff6b6b;
+}
+
+.settings-drawer {
+    display: none;
+    padding: 12px 16px 16px;
+    background-color: rgba(0, 0, 0, 0.16);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    flex-direction: column;
+    gap: 10px;
+}
+
+.settings-drawer.is-open {
+    display: flex;
+}
+
+.settings-info-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.settings-help-text {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.settings-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.settings-pill {
+    flex: 1;
+    min-width: 60px;
+    height: 34px;
+    border: none;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.settings-pill.active {
+    background-color: #d92b2b;
+}
+
+.settings-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 999px;
+    background-color: #d92b2b;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.settings-mini-btn--danger {
+    background-color: #55514b;
+}
+
+/* Adaptation thème clair */
+html.theme-light .settings-sublabel,
+html.theme-light .settings-value {
+    color: #6b665f;
+}
+
+html.theme-light .settings-drawer {
+    background-color: #f7f5f0;
+    border-top-color: #e4dfd5;
+}
+
+html.theme-light .settings-info-line,
+html.theme-light .settings-help-text {
+    color: #2b2926;
+}
+
+html.theme-light .settings-pill {
+    background-color: #e4dfd5;
+    color: #1f1d1a;
+}
+
+html.theme-light .settings-pill.active {
+    background-color: #d92b2b;
+    color: #ffffff;
+}
+
+.settings-profile-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.settings-avatar-circle .avatar-mini {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.settings-avatar-circle .avatar-stage-inner {
+    transform: translateY(10%);
+}
+
+.collect-subtitle {
+    margin: 0 0 14px 0;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.badge--locked .badge-visual img {
+    filter: grayscale(100%) brightness(0.65);
+    opacity: 0.6;
+}
+
+.badge-level--locked {
+    background-color: #2f2c27;
+    color: #b5b0a8;
+}
+
+.badges-empty-msg {
+    text-align: center;
+    padding: 28px 16px;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+html.theme-light .collect-title,
+html.theme-light .collect-subtitle,
+html.theme-light .badges-empty-msg {
+    color: #1f1d1a;
+}
+
+/* ==========================================================
+   CORRECTIF LISIBILITÉ BADGES EN MODE CLAIR
+   ========================================================== */
+html.theme-light .badge,
+html.theme-light .badge-progress small {
+    color: #ffffff !important;
+}
+
+html.theme-light .badge--locked .badge-progress small {
+    color: #e4e1db !important;
+}
+
+html.theme-light .collect-buttons {
+    background-color: #dcd7ce;
+}
+
+html.theme-light .collect-buttons button:not(.active) {
+    color: #2b2926;
+}

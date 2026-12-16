@@ -1,16 +1,12 @@
-{# en attendant de pouvoir ajouter le controlleur qui relie le json a la vue sur plusieurs données; #}
-
-
-
-
-<div class="livre">
-    <div class="livre-image">
-        <a href="{{ base_url }}resume/{{ book.book_uid }}">
-            <img src="{{ base_url }}{{ book.cover ?? 'assets/img/image2.jpg' }}" alt="{{ book.title }}">
-        </a>
-    </div>
+<article class="livre">
+    <a href="{{ base_url }}book/{{ book.book_uid ?? book.id }}" class="livre-image">
+        <img src="{{ base_url }}{{ book.cover ?? 'img/image2.jpg' }}" alt="{{ book.title }}" loading="lazy"
+            alt="{{ book.title }}"
+            loading="lazy"
+        >
+    </a>
     <div class="livre-details">
         <h3>{{ book.title }}</h3>
-        <h4>{{ book.authors ?? authors[book.slug] ?? '' }}</h4>
+        <h4>{{ book.authors is iterable ? book.authors|join(', ') : (book.authors ?? '') }}</h4>
     </div>
-</div>
+</article>
