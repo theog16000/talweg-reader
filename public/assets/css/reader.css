@@ -234,7 +234,7 @@ html.theme-light .book-ambient-bg::after {
 }
 
 /* ==========================================================
-   DIRECTION ARTISTIQUE DES BOUTONS PAR GENRE (SANS EMOJI)
+   DIRECTION ARTISTIQUE DES BOUTONS PAR GENRE
    ========================================================== */
 [data-genre] .submit,
 [data-genre] .read-button {
